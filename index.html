@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="refresh" content="3600">
+<title>冷蔵庫ダッシュボード | 南小岩</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; }
+  body {
+    background: #0b1220; color: #eef3ff;
+    font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
+    padding: 2.2vh 2.5vw; overflow: hidden;
+  }
+  body.night { background: #04070d; color: #8fa3c8; }
+  body.night .card { background: #0a0f1a; border-color: #1a2438; }
+  body.night .big-clock { color: #aebfe0; }
+  .row { width: 100%; overflow: hidden; }
+  .card {
+    background: #131e33;
+    border: 1px solid #263550; border-radius: 18px;
+    padding: 2vh 2vw; margin-bottom: 2vh;
+  }
+  .left { float: left; width: 49%; }
+  .right { float: right; width: 49%; }
+  .big-clock { font-size: 17vw; line-height: 1; font-weight: bold; text-align: center; letter-spacing: 2px; }
+  @media (min-width: 900px) { .big-clock { font-size: 150px; } }
+  .date-line { font-size: 34px; text-align: center; margin-top: 1vh; }
+  .label { font-size: 22px; color: #9db2d9; margin-bottom: 1vh; }
+  body.night .label { color: #5f7194; }
+  .now-temp { font-size: 84px; font-weight: bold; line-height: 1.1; }
+  .now-desc { font-size: 36px; }
+  .hi-lo { font-size: 28px; color: #c6d4f2; margin-top: 0.6vh; }
+  .hourly { font-size: 24px; line-height: 1.5; margin-top: 1.2vh; white-space: nowrap; overflow: hidden; }
+  .garbage-main { font-size: 52px; font-weight: bold; line-height: 1.25; }
+  .garbage-sub { font-size: 26px; color: #c6d4f2; margin-top: 0.8vh; }
+  .tomorrow { font-size: 30px; line-height: 1.4; }
+  .calendar { font-size: 28px; color: #c6d4f2; line-height: 1.5; }
+  .footer { font-size: 20px; color: #7186ab; text-align: right; }
+  .warn { color: #ffd166; }
+</style>
+</head>
+<body>
+  <div class="row">
+    <div class="card left">
+      <div class="big-clock" id="clock">--:--</div>
+      <div class="date-line" id="dateline">----</div>
+    </div>
+    <div class="card right">
+      <div class="label">南小岩の天気（Open-Meteo）</div>
+      <div class="now-temp"><span id="nowtemp">--</span><span style="font-size:44px">°C</span> <span class="now-desc" id="nowdesc"></span></div>
+      <div class="hi-lo" id="hilo">今日 --° / --° ・ 降水確率 --%</div>
+      <div class="hourly" id="hourly">読み込み中…</div>
+    </div>
+  </div>
+
+  <div class="row">
+    <div class="card left">
+      <div class="label">ゴミ出し（南小岩5〜8丁目 ・ 朝8:00まで）</div>
+      <div class="garbage-main" id="garbage-main">—</div>
+      <div class="garbage-sub" id="garbage-sub"></div>
+    </div>
+    <div class="card right">
+      <div class="label">明日の天気</div>
+      <div class="tomorrow" id="tomorrow">読み込み中…</div>
+      <div class="label" style="margin-top:1.6vh">共有カレンダー</div>
+      <div class="calendar">連携準備中 — 彼女との共有カレンダーを接続したら、ここに今日・明日の予定が出ます</div>
+    </div>
+  </div>
+
+  <div class="footer" id="footer">fridge-dashboard</div>
+
+<script>
+(function () {
+  var LAT = 35.7269, LON = 139.8831; // 南小岩あたり
+  var WD = ["日", "月", "火", "水", "木", "金", "土"];
+
+  function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  function tickClock() {
+    var now = new Date();
+    var h = now.getHours();
+    document.getElementById("clock").innerHTML = pad(h) + ":" + pad(now.getMinutes());
+    document.getElementById("dateline").innerHTML =
+      now.getFullYear() + "年" + (now.getMonth() + 1) + "月" + now.getDate() + "日（" + WD[now.getDay()] + "）";
+    document.body.className = (h >= 23 || h < 6) ? "night" : "";
+    renderGarbage(now);
+  }
+
+  // ---- ゴミ出しルール（江戸川区 南小岩5〜8丁目） ----
+  // 燃やすごみ: 月・木 / 資源: 金 / 燃やさないごみ: 第1・第3火曜 / 12/31〜1/3は休み
+  function garbageFor(d) {
+    var m = d.getMonth() + 1, day = d.getDate();
+    if ((m === 12 && day === 31) || (m === 1 && day <= 3)) return "収集なし（年末年始）";
+    var w = d.getDay();
+    if (w === 1 || w === 4) return "燃やすごみ";
+    if (w === 5) return "資源ごみ";
+    if (w === 2) {
+      var nth = Math.floor((day - 1) / 7) + 1;
+      if (nth === 1 || nth === 3) return "燃やさないごみ";
+    }
+    return "収集なし";
+  }
+
+  function renderGarbage(now) {
+    var today = garbageFor(now);
+    var tmr = new Date(now.getTime() + 86400000);
+    var tomorrow = garbageFor(tmr);
+    var main, sub;
+    if (now.getHours() < 8) {
+      main = "今日: " + today;
+      sub = (today === "収集なし" || today.indexOf("年末年始") >= 0) ? "今朝出すゴミはありません" : "朝8:00までに出してね";
+    } else {
+      main = "明日: " + tomorrow;
+      sub = (tomorrow === "収集なし" || tomorrow.indexOf("年末年始") >= 0)
+        ? "今夜出すゴミはありません"
+        : "今夜のうちに出しておくと安心（収集は明日の朝8:00まで）";
+    }
+    sub += " ／ 今日は" + today + "の日";
+    document.getElementById("garbage-main").innerHTML = main;
+    document.getElementById("garbage-sub").innerHTML = sub;
+  }
+
+  // ---- 天気（Open-Meteo、キー不要） ----
+  function wmo(code) {
+    if (code === 0) return "晴れ";
+    if (code === 1) return "ほぼ晴れ";
+    if (code === 2) return "晴れ時々曇り";
+    if (code === 3) return "曇り";
+    if (code === 45 || code === 48) return "霧";
+    if (code >= 51 && code <= 57) return "霧雨";
+    if (code >= 61 && code <= 67) return "雨";
+    if (code >= 71 && code <= 77) return "雪";
+    if (code >= 80 && code <= 82) return "にわか雨";
+    if (code === 85 || code === 86) return "にわか雪";
+    if (code >= 95) return "雷雨";
+    return "—";
+  }
+
+  function loadWeather() {
+    var url = "https://api.open-meteo.com/v1/forecast?latitude=" + LAT + "&longitude=" + LON +
+      "&current=temperature_2m,weather_code" +
+      "&hourly=temperature_2m,precipitation_probability,weather_code" +
+      "&daily=temperature_2m_max,temperature_2m_min,weather_code,precipitation_probability_max" +
+      "&timezone=Asia%2FTokyo&forecast_days=3";
+    var xhr = new XMLHttpRequest();
+    xhr.open("GET", url, true);
+    xhr.onreadystatechange = function () {
+      if (xhr.readyState !== 4) return;
+      if (xhr.status !== 200) {
+        document.getElementById("hourly").innerHTML = "天気を取得できませんでした（通信エラー）";
+        return;
+      }
+      try {
+        var j = JSON.parse(xhr.responseText);
+        document.getElementById("nowtemp").innerHTML = Math.round(j.current.temperature_2m);
+        document.getElementById("nowdesc").innerHTML = wmo(j.current.weather_code);
+        document.getElementById("hilo").innerHTML =
+          "今日 " + Math.round(j.daily.temperature_2m_min[0]) + "° / " + Math.round(j.daily.temperature_2m_max[0]) +
+          "° ・ 降水確率 最大" + j.daily.precipitation_probability_max[0] + "%";
+        document.getElementById("tomorrow").innerHTML =
+          wmo(j.daily.weather_code[1]) + "　" + Math.round(j.daily.temperature_2m_min[1]) + "° / " +
+          Math.round(j.daily.temperature_2m_max[1]) + "° ・ 降水確率 最大" + j.daily.precipitation_probability_max[1] + "%";
+
+        var now = new Date();
+        var parts = [];
+        var count = 0;
+        for (var i = 0; i < j.hourly.time.length && count < 6; i++) {
+          var t = new Date(j.hourly.time[i]);
+          if (t.getTime() >= now.getTime() - 3600000) {
+            var prob = j.hourly.precipitation_probability[i];
+            parts.push(pad(t.getHours()) + "時 " + Math.round(j.hourly.temperature_2m[i]) + "°" +
+              (prob !== null && prob !== undefined ? " ☂" + prob + "%" : ""));
+            count++;
+          }
+        }
+        document.getElementById("hourly").innerHTML = parts.join(" ｜ ");
+        document.getElementById("footer").innerHTML =
+          "最終更新 " + pad(now.getHours()) + ":" + pad(now.getMinutes()) + " ・ 30分ごとに自動更新";
+      } catch (e) {
+        document.getElementById("hourly").innerHTML = "天気の解析に失敗しました";
+      }
+    };
+    xhr.send(null);
+  }
+
+  tickClock();
+  setInterval(tickClock, 20000);
+  loadWeather();
+  setInterval(loadWeather, 1800000);
+  setTimeout(function () { location.reload(); }, 3600000);
+})();
+</script>
+</body>
+</html>
