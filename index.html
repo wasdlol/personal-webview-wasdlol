@@ -14,81 +14,90 @@
   body {
     background: #10131c; color: #ffffff;
     font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-    padding: 2vh 3vw;
+    padding: 1.4vh 3vw; overflow: hidden;
+    display: flex; flex-direction: column; height: 100vh;
   }
   body.night { background: #05070b; }
   body.night .card { opacity: 0.55; }
+  .row { display: contents; }
   .card {
-    border-radius: 22px; padding: 2.4vh 4vw; margin-bottom: 2vh;
+    border-radius: 20px; padding: 1.4vh 4vw; margin-bottom: 1.2vh;
     box-shadow: 0 6px 18px rgba(0,0,0,0.45); width: 100%;
+    overflow: hidden; display: flex; flex-direction: column; justify-content: center;
+    min-height: 0;
   }
-  .card-clock { background: linear-gradient(135deg, #3b2fb8, #7b2ff7); text-align: center; }
-  .card-weather { background: linear-gradient(135deg, #0f6fb8, #29b6e8); }
-  .card-garbage { background: linear-gradient(135deg, #5a6472, #39424f); }
+  .card-clock { background: linear-gradient(135deg, #3b2fb8, #7b2ff7); text-align: center; flex: 0.85 1 0; }
+  .card-weather { background: linear-gradient(135deg, #0f6fb8, #29b6e8); flex: 1.65 1 0; }
+  .card-garbage { background: linear-gradient(135deg, #5a6472, #39424f); flex: 1.0 1 0; }
   .card-garbage.burn { background: linear-gradient(135deg, #e25822, #f59d2a); }
   .card-garbage.resource { background: linear-gradient(135deg, #1d9e57, #43c465); }
   .card-garbage.nonburn { background: linear-gradient(135deg, #2456c8, #4a90d9); }
-  .card-tomorrow { background: linear-gradient(135deg, #0f766e, #14b8a6); }
-  .big-clock { font-size: 15vw; line-height: 1.05; font-weight: bold; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 3px 10px rgba(0,0,0,0.35); }
-  .date-line { font-size: 5.2vw; margin-top: 0.5vh; white-space: nowrap; }
-  .label { font-size: 5vw; font-weight: bold; letter-spacing: 1px; opacity: 0.92; margin-bottom: 1.2vh; }
+  .card-tomorrow { background: linear-gradient(135deg, #0f766e, #14b8a6); flex: 1.15 1 0; margin-bottom: 0.8vh; }
+  .big-clock { font-size: 8.2vh; line-height: 1.05; font-weight: bold; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 3px 10px rgba(0,0,0,0.35); }
+  .date-line { font-size: 3.1vh; margin-top: 0.4vh; white-space: nowrap; }
+  .label { font-size: 2.55vh; font-weight: bold; letter-spacing: 1px; opacity: 0.92; margin-bottom: 0.9vh; white-space: nowrap; overflow: hidden; }
   .now-wrap { overflow: hidden; }
-  .now-icon { float: left; font-size: 22vw; line-height: 1.15; width: 30%; text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,0.3); }
+  .now-icon { float: left; font-size: 10.5vh; line-height: 1.1; width: 30%; text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,0.3); }
   .now-main { float: left; width: 70%; padding-left: 2vw; }
-  .now-temp { font-size: 19vw; font-weight: bold; line-height: 1.05; white-space: nowrap; }
-  .now-temp .deg { font-size: 9vw; }
-  .now-desc { font-size: 8.5vw; font-weight: bold; }
-  .hi-lo { font-size: 5.6vw; margin-top: 0.8vh; }
-  .hourly { margin-top: 1.6vh; overflow: hidden; }
+  .now-temp { font-size: 9.5vh; font-weight: bold; line-height: 1.02; white-space: nowrap; }
+  .now-temp .deg { font-size: 4.4vh; }
+  .now-desc { font-size: 4.1vh; font-weight: bold; line-height: 1.2; }
+  .hi-lo { font-size: 2.85vh; margin-top: 0.5vh; white-space: nowrap; }
+  .hourly { margin-top: 1.1vh; overflow: hidden; }
   .hour-box {
     float: left; width: 15.9%; margin-right: 0.9%; background: rgba(255,255,255,0.18);
-    border-radius: 12px; text-align: center; padding: 1vh 0; font-size: 4.4vw; line-height: 1.4;
+    border-radius: 12px; text-align: center; padding: 0.7vh 0; font-size: 2.15vh; line-height: 1.35;
   }
   .hour-box:last-child { margin-right: 0; }
-  .hour-box .h-temp { font-size: 5.6vw; font-weight: bold; }
-  .hour-box .h-rain { color: #dff3ff; font-size: 4vw; }
+  .hour-box .h-temp { font-size: 2.75vh; font-weight: bold; }
+  .hour-box .h-rain { color: #dff3ff; font-size: 1.95vh; }
   .garbage-top { overflow: hidden; }
-  .garbage-icon { float: left; font-size: 15vw; line-height: 1.15; width: 20%; text-align: center; }
-  .garbage-text { float: left; width: 80%; padding-left: 2vw; }
-  .garbage-main { font-size: 10.5vw; font-weight: bold; line-height: 1.25; white-space: nowrap; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-  .garbage-sub { font-size: 5.4vw; line-height: 1.45; margin-top: 0.8vh; }
-  .tomorrow-main { font-size: 9.5vw; font-weight: bold; line-height: 1.3; white-space: nowrap; }
-  .rainbar-bg { background: rgba(255,255,255,0.25); border-radius: 999px; height: 24px; margin-top: 1.4vh; overflow: hidden; }
-  .rainbar { background: #ffe45e; height: 24px; border-radius: 999px; width: 0%; }
-  .rainbar-label { font-size: 5.2vw; margin-top: 0.7vh; }
-  .calendar-label { margin-top: 2vh; }
-  .calendar { font-size: 5.4vw; line-height: 1.5; }
-  .footer { overflow: hidden; margin-top: 0.5vh; }
-  .updated { float: left; font-size: 4.2vw; color: #8b98ad; padding-top: 1.2vh; }
+  .garbage-icon { float: left; font-size: 6.8vh; line-height: 1.15; width: 18%; text-align: center; }
+  .garbage-text { float: left; width: 82%; padding-left: 2vw; }
+  .garbage-main { font-size: 5.1vh; font-weight: bold; line-height: 1.2; white-space: nowrap; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .garbage-sub { font-size: 2.65vh; line-height: 1.4; margin-top: 0.5vh; }
+  .tomorrow-main { font-size: 4.5vh; font-weight: bold; line-height: 1.25; white-space: nowrap; }
+  .rainbar-bg { background: rgba(255,255,255,0.25); border-radius: 999px; height: 2.2vh; margin-top: 1vh; overflow: hidden; }
+  .rainbar { background: #ffe45e; height: 2.2vh; border-radius: 999px; width: 0%; }
+  .rainbar-label { font-size: 2.55vh; margin-top: 0.5vh; white-space: nowrap; }
+  .calendar-label { margin-top: 1.3vh; }
+  .calendar { font-size: 2.65vh; line-height: 1.4; }
+  .footer { overflow: hidden; flex: 0 0 auto; }
+  .updated { float: left; font-size: 2vh; color: #8b98ad; padding-top: 0.9vh; }
   .fs-btn {
     float: right; background: #263550; color: #eef3ff; border: 2px solid #4a6076;
-    border-radius: 999px; font-size: 4.6vw; padding: 1vh 4vw;
+    border-radius: 999px; font-size: 2.3vh; padding: 0.7vh 3.5vw;
   }
-  /* 横向き（幅が広い）ときは2カラムに戻す */
+  /* 横向き（幅が広い）ときは2カラム・固定サイズ */
   @media (min-width: 900px) and (orientation: landscape) {
-    body { padding: 2vh 2vw; }
-    .card { padding: 2.2vh 2vw; }
+    body { display: block; padding: 2vh 2vw; height: auto; overflow: visible; }
+    .row { display: block; overflow: hidden; width: 100%; }
+    .card { display: block; padding: 2.2vh 2vw; margin-bottom: 2vh; }
     .left { float: left; width: 49%; }
     .right { float: right; width: 49%; }
-    .row { overflow: hidden; width: 100%; }
     .big-clock { font-size: 96px; }
     .date-line { font-size: 28px; }
-    .label { font-size: 22px; }
+    .label { font-size: 22px; margin-bottom: 1vh; }
     .now-icon { font-size: 110px; }
     .now-temp { font-size: 88px; }
     .now-temp .deg { font-size: 44px; }
     .now-desc { font-size: 38px; }
-    .hi-lo { font-size: 27px; }
-    .hour-box { font-size: 21px; }
+    .hi-lo { font-size: 27px; margin-top: 0.6vh; }
+    .hourly { margin-top: 1.4vh; }
+    .hour-box { font-size: 21px; padding: 0.9vh 0; }
     .hour-box .h-temp { font-size: 26px; }
     .hour-box .h-rain { font-size: 19px; }
-    .garbage-icon { font-size: 64px; }
+    .garbage-icon { font-size: 64px; width: 20%; }
+    .garbage-text { width: 80%; }
     .garbage-main { font-size: 54px; }
-    .garbage-sub { font-size: 26px; }
+    .garbage-sub { font-size: 26px; margin-top: 0.8vh; }
     .tomorrow-main { font-size: 40px; }
-    .rainbar-label { font-size: 22px; }
+    .rainbar-bg, .rainbar { height: 22px; }
+    .rainbar-bg { margin-top: 1.2vh; }
+    .rainbar-label { font-size: 22px; margin-top: 0.5vh; }
+    .calendar-label { margin-top: 1.8vh; }
     .calendar { font-size: 26px; }
-    .updated { font-size: 20px; }
+    .updated { font-size: 20px; padding-top: 1.2vh; }
     .fs-btn { font-size: 20px; padding: 8px 22px; }
   }
 </style>
@@ -130,7 +139,7 @@
       <div class="rainbar-bg"><div class="rainbar" id="rainbar"></div></div>
       <div class="rainbar-label" id="rainbar-label">降水確率 最大 --%</div>
       <div class="label calendar-label">📅 共有カレンダー</div>
-      <div class="calendar">連携準備中 — 彼女との共有カレンダーを接続したら、ここに今日・明日の予定が出ます</div>
+      <div class="calendar">連携準備中 — 接続したら今日・明日の予定が出ます</div>
     </div>
   </div>
 
