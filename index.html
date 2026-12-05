@@ -14,78 +14,101 @@
   body {
     background: #10131c; color: #ffffff;
     font-family: "Hiragino Kaku Gothic ProN", "Noto Sans JP", sans-serif;
-    padding: 1.4vh 3vw; overflow: hidden;
+    padding: 1.2vh 3vw; overflow: hidden;
     display: flex; flex-direction: column; height: 100vh;
   }
   body.night { background: #05070b; }
-  body.night .card { opacity: 0.55; }
-  .row { display: contents; }
+  body.night .card, body.night .tabbar { opacity: 0.55; }
+  .tabbar { flex: 0 0 auto; overflow: hidden; margin-bottom: 1.2vh; }
+  .tab-btn {
+    float: left; width: 49%; text-align: center; padding: 1vh 0;
+    background: #263550; color: #9db2d9; border-radius: 999px;
+    font-size: 2.6vh; font-weight: bold; border: 2px solid #4a6076;
+  }
+  .tab-btn:last-child { float: right; }
+  .tab-btn.active { background: #7b2ff7; color: #ffffff; border-color: #7b2ff7; }
+  #view-home { flex: 1 1 0; display: flex; flex-direction: column; min-height: 0; }
+  #view-cal { flex: 1 1 0; display: none; flex-direction: column; min-height: 0; }
   .card {
-    border-radius: 20px; padding: 1.4vh 4vw; margin-bottom: 1.2vh;
+    border-radius: 20px; padding: 1.3vh 4vw; margin-bottom: 1.1vh;
     box-shadow: 0 6px 18px rgba(0,0,0,0.45); width: 100%;
     overflow: hidden; display: flex; flex-direction: column; justify-content: center;
     min-height: 0;
   }
-  .card-clock { background: linear-gradient(135deg, #3b2fb8, #7b2ff7); text-align: center; flex: 0.85 1 0; }
-  .card-weather { background: linear-gradient(135deg, #0f6fb8, #29b6e8); flex: 1.65 1 0; }
-  .card-garbage { background: linear-gradient(135deg, #5a6472, #39424f); flex: 1.0 1 0; }
+  .card-clock { background: linear-gradient(135deg, #3b2fb8, #7b2ff7); text-align: center; flex: 0.70 1 0; }
+  .card-weather { background: linear-gradient(135deg, #0f6fb8, #29b6e8); flex: 1.50 1 0; }
+  .card-garbage { background: linear-gradient(135deg, #5a6472, #39424f); flex: 0.95 1 0; }
   .card-garbage.burn { background: linear-gradient(135deg, #e25822, #f59d2a); }
   .card-garbage.resource { background: linear-gradient(135deg, #1d9e57, #43c465); }
   .card-garbage.nonburn { background: linear-gradient(135deg, #2456c8, #4a90d9); }
-  .card-tomorrow { background: linear-gradient(135deg, #0f766e, #14b8a6); flex: 1.15 1 0; margin-bottom: 0.8vh; }
-  .big-clock { font-size: 8.2vh; line-height: 1.05; font-weight: bold; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 3px 10px rgba(0,0,0,0.35); }
-  .date-line { font-size: 3.1vh; margin-top: 0.4vh; white-space: nowrap; }
-  .label { font-size: 2.55vh; font-weight: bold; letter-spacing: 1px; opacity: 0.92; margin-bottom: 0.9vh; white-space: nowrap; overflow: hidden; }
-  .now-wrap { overflow: hidden; }
-  .now-icon { float: left; font-size: 10.5vh; line-height: 1.1; width: 30%; text-align: center; text-shadow: 0 3px 10px rgba(0,0,0,0.3); }
-  .now-main { float: left; width: 70%; padding-left: 2vw; }
-  .now-temp { font-size: 9.5vh; font-weight: bold; line-height: 1.02; white-space: nowrap; }
-  .now-temp .deg { font-size: 4.4vh; }
-  .now-desc { font-size: 4.1vh; font-weight: bold; line-height: 1.2; }
-  .hi-lo { font-size: 2.85vh; margin-top: 0.5vh; white-space: nowrap; }
-  .hourly { margin-top: 1.1vh; overflow: hidden; }
+  .card-tomorrow { background: linear-gradient(135deg, #0f766e, #14b8a6); flex: 0.90 1 0; margin-bottom: 0.7vh; }
+  .big-clock { font-size: 7.6vh; line-height: 1.05; font-weight: bold; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 3px 10px rgba(0,0,0,0.35); }
+  .date-line { font-size: 3vh; margin-top: 0.3vh; white-space: nowrap; }
+  .label { font-size: 2.5vh; font-weight: bold; letter-spacing: 1px; opacity: 0.92; margin-bottom: 0.8vh; white-space: nowrap; overflow: hidden; }
+  .now-line { white-space: nowrap; line-height: 1.05; }
+  .now-line .now-icon { font-size: 8.6vh; vertical-align: middle; text-shadow: 0 3px 10px rgba(0,0,0,0.3); }
+  .now-line .now-temp { font-size: 8.6vh; font-weight: bold; vertical-align: middle; }
+  .now-line .now-temp .deg { font-size: 4vh; }
+  .now-line .now-desc { font-size: 5.2vh; font-weight: bold; vertical-align: middle; }
+  .hi-lo { font-size: 2.85vh; margin-top: 0.7vh; white-space: nowrap; }
+  .hourly { margin-top: 1vh; overflow: hidden; }
   .hour-box {
     float: left; width: 15.9%; margin-right: 0.9%; background: rgba(255,255,255,0.18);
-    border-radius: 12px; text-align: center; padding: 0.7vh 0; font-size: 2.15vh; line-height: 1.35;
+    border-radius: 12px; text-align: center; padding: 0.65vh 0; font-size: 2.1vh; line-height: 1.35;
   }
   .hour-box:last-child { margin-right: 0; }
-  .hour-box .h-temp { font-size: 2.75vh; font-weight: bold; }
+  .hour-box .h-main { font-size: 2.7vh; font-weight: bold; white-space: nowrap; }
   .hour-box .h-rain { color: #dff3ff; font-size: 1.95vh; }
   .garbage-top { overflow: hidden; }
-  .garbage-icon { float: left; font-size: 6.8vh; line-height: 1.15; width: 18%; text-align: center; }
-  .garbage-text { float: left; width: 82%; padding-left: 2vw; }
-  .garbage-main { font-size: 5.1vh; font-weight: bold; line-height: 1.2; white-space: nowrap; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
-  .garbage-sub { font-size: 2.65vh; line-height: 1.4; margin-top: 0.5vh; }
-  .tomorrow-main { font-size: 4.5vh; font-weight: bold; line-height: 1.25; white-space: nowrap; }
-  .rainbar-bg { background: rgba(255,255,255,0.25); border-radius: 999px; height: 2.2vh; margin-top: 1vh; overflow: hidden; }
-  .rainbar { background: #ffe45e; height: 2.2vh; border-radius: 999px; width: 0%; }
-  .rainbar-label { font-size: 2.55vh; margin-top: 0.5vh; white-space: nowrap; }
-  .calendar-label { margin-top: 1.3vh; }
-  .calendar { font-size: 2.65vh; line-height: 1.4; }
+  .garbage-icon { float: left; font-size: 6.4vh; line-height: 1.15; width: 17%; text-align: center; }
+  .garbage-text { float: left; width: 83%; padding-left: 2vw; }
+  .garbage-main { font-size: 4.9vh; font-weight: bold; line-height: 1.2; white-space: nowrap; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
+  .garbage-sub { font-size: 2.6vh; line-height: 1.35; margin-top: 0.5vh; white-space: nowrap; overflow: hidden; }
+  .tomorrow-main { font-size: 4.4vh; font-weight: bold; line-height: 1.25; white-space: nowrap; }
+  .rainbar-bg { background: rgba(255,255,255,0.25); border-radius: 999px; height: 2.1vh; margin-top: 0.9vh; overflow: hidden; }
+  .rainbar { background: #ffe45e; height: 2.1vh; border-radius: 999px; width: 0%; }
+  .rainbar-label { font-size: 2.5vh; margin-top: 0.5vh; white-space: nowrap; }
   .footer { overflow: hidden; flex: 0 0 auto; }
-  .updated { float: left; font-size: 2vh; color: #8b98ad; padding-top: 0.9vh; }
+  .updated { float: left; font-size: 1.95vh; color: #8b98ad; padding-top: 0.8vh; }
   .fs-btn {
     float: right; background: #263550; color: #eef3ff; border: 2px solid #4a6076;
-    border-radius: 999px; font-size: 2.3vh; padding: 0.7vh 3.5vw;
+    border-radius: 999px; font-size: 2.2vh; padding: 0.6vh 3.5vw;
   }
-  /* 横向き（幅が広い）ときは2カラム・固定サイズ */
+  /* カレンダータブ */
+  .card-cal { background: linear-gradient(135deg, #263550, #131e33); flex: 1 1 0; margin-bottom: 0; justify-content: flex-start; }
+  .cal-title { font-size: 4.6vh; font-weight: bold; text-align: center; margin: 0.6vh 0 1.2vh; }
+  table.cal { width: 100%; border-collapse: collapse; table-layout: fixed; }
+  table.cal th { font-size: 2.4vh; color: #9db2d9; padding: 0.7vh 0; }
+  table.cal td {
+    text-align: center; font-size: 3.1vh; padding: 0.85vh 0; border-radius: 10px;
+    color: #e6edf9; vertical-align: top;
+  }
+  table.cal td.sun { color: #ff9d9d; }
+  table.cal td.sat { color: #9dc2ff; }
+  table.cal td.today { background: #7b2ff7; color: #ffffff; font-weight: bold; }
+  table.cal td .dot { display: block; font-size: 1.7vh; line-height: 1.1; height: 1.9vh; }
+  .cal-legend { font-size: 2.3vh; color: #c6d4f2; margin-top: 1.2vh; line-height: 1.5; }
+  .cal-note { font-size: 2.5vh; color: #c6d4f2; margin-top: 1vh; line-height: 1.5; }
+  /* 横向きは従来の2カラム */
   @media (min-width: 900px) and (orientation: landscape) {
     body { display: block; padding: 2vh 2vw; height: auto; overflow: visible; }
-    .row { display: block; overflow: hidden; width: 100%; }
+    #view-home { display: block; }
+    .tabbar { margin-bottom: 2vh; }
+    .tab-btn { font-size: 20px; padding: 8px 0; }
     .card { display: block; padding: 2.2vh 2vw; margin-bottom: 2vh; }
     .left { float: left; width: 49%; }
     .right { float: right; width: 49%; }
+    .row { overflow: hidden; width: 100%; }
     .big-clock { font-size: 96px; }
     .date-line { font-size: 28px; }
     .label { font-size: 22px; margin-bottom: 1vh; }
-    .now-icon { font-size: 110px; }
-    .now-temp { font-size: 88px; }
-    .now-temp .deg { font-size: 44px; }
-    .now-desc { font-size: 38px; }
+    .now-line .now-icon, .now-line .now-temp { font-size: 84px; }
+    .now-line .now-temp .deg { font-size: 40px; }
+    .now-line .now-desc { font-size: 36px; }
     .hi-lo { font-size: 27px; margin-top: 0.6vh; }
     .hourly { margin-top: 1.4vh; }
     .hour-box { font-size: 21px; padding: 0.9vh 0; }
-    .hour-box .h-temp { font-size: 26px; }
+    .hour-box .h-main { font-size: 25px; }
     .hour-box .h-rain { font-size: 19px; }
     .garbage-icon { font-size: 64px; width: 20%; }
     .garbage-text { width: 80%; }
@@ -95,57 +118,63 @@
     .rainbar-bg, .rainbar { height: 22px; }
     .rainbar-bg { margin-top: 1.2vh; }
     .rainbar-label { font-size: 22px; margin-top: 0.5vh; }
-    .calendar-label { margin-top: 1.8vh; }
-    .calendar { font-size: 26px; }
     .updated { font-size: 20px; padding-top: 1.2vh; }
     .fs-btn { font-size: 20px; padding: 8px 22px; }
   }
 </style>
 </head>
 <body>
-  <div class="row">
-    <div class="card card-clock left">
-      <div class="big-clock" id="clock">--:--</div>
-      <div class="date-line" id="dateline">----</div>
+  <div class="tabbar">
+    <div class="tab-btn active" id="tab-home">🏠 ホーム</div>
+    <div class="tab-btn" id="tab-cal">📅 カレンダー</div>
+  </div>
+
+  <div id="view-home">
+    <div class="row">
+      <div class="card card-clock left">
+        <div class="big-clock" id="clock">--:--</div>
+        <div class="date-line" id="dateline">----</div>
+      </div>
+      <div class="card card-weather right">
+        <div class="label">🌍 南小岩の天気</div>
+        <div class="now-line"><span class="now-icon" id="nowicon">☀</span> <span class="now-temp"><span id="nowtemp">--</span><span class="deg">°C</span></span> <span class="now-desc" id="nowdesc">読み込み中…</span></div>
+        <div class="hi-lo" id="hilo">今日 --° / --°</div>
+        <div class="hourly" id="hourly"></div>
+      </div>
     </div>
-    <div class="card card-weather right">
-      <div class="label">🌍 南小岩の天気</div>
-      <div class="now-wrap">
-        <div class="now-icon" id="nowicon">☀</div>
-        <div class="now-main">
-          <div class="now-temp"><span id="nowtemp">--</span><span class="deg">°C</span></div>
-          <div class="now-desc" id="nowdesc">読み込み中…</div>
-          <div class="hi-lo" id="hilo">今日 --° / --°</div>
+
+    <div class="row">
+      <div class="card card-garbage left" id="garbage-card">
+        <div class="label">🗑 ゴミ出し（南小岩5〜8丁目 ・ 朝8:00まで）</div>
+        <div class="garbage-top">
+          <div class="garbage-icon" id="garbage-icon">✔</div>
+          <div class="garbage-text">
+            <div class="garbage-main" id="garbage-main">—</div>
+            <div class="garbage-sub" id="garbage-sub"></div>
+          </div>
         </div>
       </div>
-      <div class="hourly" id="hourly"></div>
+      <div class="card card-tomorrow right">
+        <div class="label">🌂 明日の天気</div>
+        <div class="tomorrow-main" id="tomorrow">読み込み中…</div>
+        <div class="rainbar-bg"><div class="rainbar" id="rainbar"></div></div>
+        <div class="rainbar-label" id="rainbar-label">降水確率 最大 --%</div>
+      </div>
+    </div>
+
+    <div class="footer">
+      <div class="updated" id="footer">fridge-dashboard</div>
+      <button class="fs-btn" id="fsbtn">⛶ 全画面にする</button>
     </div>
   </div>
 
-  <div class="row">
-    <div class="card card-garbage left" id="garbage-card">
-      <div class="label">🗑 ゴミ出し（南小岩5〜8丁目 ・ 朝8:00まで）</div>
-      <div class="garbage-top">
-        <div class="garbage-icon" id="garbage-icon">✔</div>
-        <div class="garbage-text">
-          <div class="garbage-main" id="garbage-main">—</div>
-          <div class="garbage-sub" id="garbage-sub"></div>
-        </div>
-      </div>
+  <div id="view-cal">
+    <div class="card card-cal">
+      <div class="cal-title" id="cal-title">カレンダー</div>
+      <div id="cal-grid"></div>
+      <div class="cal-legend">ドット: <span style="color:#f59d2a">●</span> 燃やすごみ ／ <span style="color:#43c465">●</span> 資源 ／ <span style="color:#4a90d9">●</span> 燃やさないごみ</div>
+      <div class="cal-note">📅 共有カレンダーは連携準備中 — 彼女との共有カレンダーを接続したら、ここに予定が入ります</div>
     </div>
-    <div class="card card-tomorrow right">
-      <div class="label">🌂 明日の天気</div>
-      <div class="tomorrow-main" id="tomorrow">読み込み中…</div>
-      <div class="rainbar-bg"><div class="rainbar" id="rainbar"></div></div>
-      <div class="rainbar-label" id="rainbar-label">降水確率 最大 --%</div>
-      <div class="label calendar-label">📅 共有カレンダー</div>
-      <div class="calendar">連携準備中 — 接続したら今日・明日の予定が出ます</div>
-    </div>
-  </div>
-
-  <div class="footer">
-    <div class="updated" id="footer">fridge-dashboard</div>
-    <button class="fs-btn" id="fsbtn">⛶ 全画面にする</button>
   </div>
 
 <script>
@@ -154,6 +183,20 @@
   var WD = ["日", "月", "火", "水", "木", "金", "土"];
 
   function pad(n) { return (n < 10 ? "0" : "") + n; }
+
+  // ---- タブ切り替え ----
+  var viewHome = document.getElementById("view-home");
+  var viewCal = document.getElementById("view-cal");
+  var tabHome = document.getElementById("tab-home");
+  var tabCal = document.getElementById("tab-cal");
+  function showTab(cal) {
+    viewHome.style.display = cal ? "none" : "";
+    viewCal.style.display = cal ? "flex" : "none";
+    tabHome.className = "tab-btn" + (cal ? "" : " active");
+    tabCal.className = "tab-btn" + (cal ? " active" : "");
+  }
+  tabHome.addEventListener("click", function () { showTab(false); });
+  tabCal.addEventListener("click", function () { showTab(true); });
 
   // ---- 全画面＋画面スリープ防止 ----
   var wakeLock = null;
@@ -205,6 +248,7 @@
   }
 
   var KIND_ICON = { burn: "🔥", resource: "♻", nonburn: "🧴", none: "✔" };
+  var KIND_DOT = { burn: "<span style='color:#f59d2a'>●</span>", resource: "<span style='color:#43c465'>●</span>", nonburn: "<span style='color:#4a90d9'>●</span>", none: "" };
 
   function renderGarbage(now) {
     var today = garbageFor(now);
@@ -219,15 +263,41 @@
     } else {
       shown = tomorrow;
       main = "明日: " + tomorrow.name;
-      sub = (tomorrow.kind === "none")
-        ? "今夜出すゴミはありません"
-        : "今夜のうちに出しておくと安心（収集は明日の朝8:00まで）";
+      sub = (tomorrow.kind === "none") ? "今夜出すゴミはありません" : "今夜のうちに出しておこう";
     }
-    sub += " ／ 今日は" + today.name + "の日";
     card.className = "card card-garbage left " + shown.kind;
     document.getElementById("garbage-icon").innerHTML = KIND_ICON[shown.kind];
     document.getElementById("garbage-main").innerHTML = main;
     document.getElementById("garbage-sub").innerHTML = sub;
+  }
+
+  // ---- 月カレンダー ----
+  function renderCalendar() {
+    var now = new Date();
+    var y = now.getFullYear(), m = now.getMonth();
+    document.getElementById("cal-title").innerHTML = y + "年" + (m + 1) + "月";
+    var first = new Date(y, m, 1);
+    var startDay = first.getDay();
+    var lastDate = new Date(y, m + 1, 0).getDate();
+    var html = "<table class='cal'><tr>";
+    for (var w = 0; w < 7; w++) {
+      html += "<th" + (w === 0 ? " style='color:#ff9d9d'" : (w === 6 ? " style='color:#9dc2ff'" : "")) + ">" + WD[w] + "</th>";
+    }
+    html += "</tr><tr>";
+    var cell = 0;
+    for (var i = 0; i < startDay; i++) { html += "<td></td>"; cell++; }
+    for (var d = 1; d <= lastDate; d++) {
+      var date = new Date(y, m, d);
+      var wd = date.getDay();
+      var g = garbageFor(date);
+      var cls = (d === now.getDate()) ? "today" : (wd === 0 ? "sun" : (wd === 6 ? "sat" : ""));
+      html += "<td class='" + cls + "'>" + d + "<span class='dot'>" + KIND_DOT[g.kind] + "</span></td>";
+      cell++;
+      if (cell % 7 === 0 && d < lastDate) { html += "</tr><tr>"; }
+    }
+    while (cell % 7 !== 0) { html += "<td></td>"; cell++; }
+    html += "</tr></table>";
+    document.getElementById("cal-grid").innerHTML = html;
   }
 
   // ---- 天気（Open-Meteo、キー不要） ----
@@ -257,7 +327,7 @@
     xhr.onreadystatechange = function () {
       if (xhr.readyState !== 4) return;
       if (xhr.status !== 200) {
-        document.getElementById("nowdesc").innerHTML = "天気を取得できませんでした";
+        document.getElementById("nowdesc").innerHTML = "取得エラー";
         return;
       }
       try {
@@ -284,8 +354,7 @@
           if (t.getTime() >= now.getTime() - 3600000) {
             var prob = j.hourly.precipitation_probability[i];
             var hw = wmo(j.hourly.weather_code[i]);
-            html += "<div class='hour-box'>" + pad(t.getHours()) + "時<br>" + hw.i +
-              "<br><span class='h-temp'>" + Math.round(j.hourly.temperature_2m[i]) + "°</span>" +
+            html += "<div class='hour-box'>" + pad(t.getHours()) + "時<br><span class='h-main'>" + hw.i + Math.round(j.hourly.temperature_2m[i]) + "°</span>" +
               "<br><span class='h-rain'>☂" + (prob === null || prob === undefined ? "--" : prob) + "%</span></div>";
             count++;
           }
@@ -294,13 +363,14 @@
         document.getElementById("footer").innerHTML =
           "最終更新 " + pad(now.getHours()) + ":" + pad(now.getMinutes()) + " ・ 30分ごとに自動更新";
       } catch (e) {
-        document.getElementById("nowdesc").innerHTML = "天気の解析に失敗しました";
+        document.getElementById("nowdesc").innerHTML = "解析エラー";
       }
     };
     xhr.send(null);
   }
 
   tickClock();
+  renderCalendar();
   setInterval(tickClock, 20000);
   loadWeather();
   setInterval(loadWeather, 1800000);
