@@ -165,6 +165,8 @@
 .lab-hol { background: rgba(250,82,82,0.4); color: #ffd7d7; }
 .lab-ev { background: rgba(32,201,151,0.4); color: #d3f9ec; }
 .lab-more { color: #9fb4dd; background: none; }
+.lab-shift { background: rgba(77,171,247,0.5); color: #dceeff; font-weight: bold; }
+.lab-kana { background: rgba(230,73,128,0.45); color: #ffe0ec; }
 </style>
 </head>
 <body>
@@ -372,6 +374,13 @@
     }
     return "";
   }
+  function shiftCode(title) {
+    var t = (title || "").replace(/\s/g, "");
+    var m = t.match(/^シフト([A-ZＡ-Ｚ])$/) || t.match(/^([A-ZＡ-Ｚ])シフト$/) || t.match(/^([A-ZＡ-Ｚ])$/);
+    if (m) { return m[1]; }
+    if (/^(早番|遅番|夜勤|日勤)$/.test(t)) { return t; }
+    return null;
+  }
   function dayLabels(k) {
     var evs = eventsOn(k), labels = [], i, e;
     for (i = 0; i < evs.length; i++) {
@@ -381,7 +390,14 @@
       } else if (e.who === "祝日") {
         labels.push({ t: e.title, c: "lab-hol" });
       } else {
-        labels.push({ t: e.title.length > 6 ? e.title.substring(0, 6) : e.title, c: "lab-ev" });
+        var sc = shiftCode(e.title);
+        if (sc) {
+          labels.push({ t: "シフト" + sc, c: "lab-shift" });
+        } else if (e.who === "香奈") {
+          labels.push({ t: e.title.length > 6 ? e.title.substring(0, 6) : e.title, c: "lab-kana" });
+        } else {
+          labels.push({ t: e.title.length > 6 ? e.title.substring(0, 6) : e.title, c: "lab-ev" });
+        }
       }
     }
     return labels;
@@ -440,7 +456,7 @@
       var dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
       var when = (e.d === todayKey) ? "今日" : (parseInt(parts[1], 10) + "/" + parseInt(parts[2], 10) + "（" + WD[dt.getDay()] + "）");
       html += "<div class='item" + (e._new ? " new" : "") + "'><span class='ev-date'>" + (e._new ? "🆕 " : "") + esc(when) + (e.t ? " " + esc(e.t) : "") + "</span><br>" +
-        esc(e.title) + (e.trip ? "<span class='who' style='background:#f59f00;color:#3d2e00;font-weight:bold'>🧳出張</span>" : "") + (e.who ? "<span class='who" + (e.who === "香奈" ? " kana" : "") + "'>" + esc(e.who) + "</span>" : "") +
+        esc(e.title) + (e.src !== "work" && shiftCode(e.title) ? "<span class='who' style='background:#4dabf7;color:#0b2a4a;font-weight:bold'>シフト</span>" : "") + (e.trip ? "<span class='who' style='background:#f59f00;color:#3d2e00;font-weight:bold'>🧳出張</span>" : "") + (e.who ? "<span class='who" + (e.who === "香奈" ? " kana" : "") + "'>" + esc(e.who) + "</span>" : "") +
         (e.sub ? "<div style='font-size:2.35vh;color:#c6d4f2;margin-top:0.4vh;line-height:1.4'>" + esc(e.sub) + "</div>" : "") + "</div>";
     }
     document.getElementById("upcoming").innerHTML = html;

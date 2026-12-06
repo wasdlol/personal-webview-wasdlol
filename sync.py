@@ -41,7 +41,7 @@ for e in agenda.get("events", []):
     if cal == "日本の祝日":
         who = "祝日"
     elif cal and cal != "ai.ymaeda.1126@gmail.com":
-        who = cal  # someone else's shared calendar (e.g. Kana's)
+        who = "香奈" if ("香奈" in cal or "kana" in cal.lower()) else cal
     else:
         who = ""
     gcal_events.append({"d": d, "t": t, "title": title, "who": who, "src": "gcal"})
