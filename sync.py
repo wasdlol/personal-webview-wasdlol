@@ -80,6 +80,11 @@ for d in sorted(by_day):
     def add(i, label):
         if i not in used and len(picked) < 3:
             used.add(i); picked.append((items[i]["start"] or "00:00", label))
+    # few events: list them all, in time order
+    if rec["n"] <= 3:
+        for i, it in enumerate(items):
+            lab = it["title"] + ("（" + it["location"] + "）" if it["location"] else "") if it["allDay"] else it["start"] + " " + it["title"] + ("＠" + it["location"] if it["location"] else "")
+            add(i, lab)
     # 1) all-day events first (trips / overnight stays)
     for i, it in enumerate(items):
         if it["allDay"]:
