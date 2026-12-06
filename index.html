@@ -221,6 +221,8 @@
       <div class="cal-title" id="cal-title">カレンダー</div>
       <div id="cal-grid"></div>
       <div class="cal-legend">ドット: <span style="color:#f59d2a">●</span> 燃やすごみ ／ <span style="color:#43c465">●</span> 資源 ／ <span style="color:#4a90d9">●</span> 燃やさない ／ <span style="color:#ffffff">●</span> 予定あり</div>
+      <div class="upcoming-title">⭐ 特筆すべき予定</div>
+      <div id="highlights"><div class="empty">読み込み中…</div></div>
       <div class="upcoming-title">これからの予定</div>
       <div id="upcoming"><div class="empty">読み込み中…</div></div>
       <div class="sync-note">予定はGoogleカレンダー（ai.ymaeda.1126）とSpace『わに家ボード』の手入力分を、私が定期的にまとめて反映します</div>
@@ -442,6 +444,39 @@
     document.getElementById("cal-grid").innerHTML = html;
     renderUpcoming();
   }
+  function highlightCat(e) {
+    if (e.who === "二人") { return { cat: "2人の予定", icon: "💑", color: "#e64980" }; }
+    if (isTripEv(e)) { return { cat: "出張", icon: "🧳", color: "#f59f00" }; }
+    if (e.src !== "work" && e.who !== "祝日" && !shiftCode(e.title)) { return { cat: "遊び", icon: "🎉", color: "#e64980" }; }
+    return null;
+  }
+  function renderHighlights() {
+    var tk = dateKey(new Date());
+    var picks = [];
+    for (var i = 0; i < DATA.events.length; i++) {
+      var e = DATA.events[i];
+      if (e.d < tk) { continue; }
+      var hc = highlightCat(e);
+      if (hc) { picks.push({ e: e, hc: hc }); }
+      if (picks.length >= 6) { break; }
+    }
+    var box = document.getElementById("highlights");
+    if (!picks.length) { box.innerHTML = "<div class='empty'>特筆すべき予定はまだありません</div>"; return; }
+    var html = "";
+    for (var j = 0; j < picks.length; j++) {
+      var p = picks[j], ev = p.e;
+      var dt = parseKey(ev.d);
+      var main = ev.src === "work" ? (ev.head || ev.title) : ev.title;
+      html += "<div class='item' style='border-left: 0.8vh solid " + p.hc.color + "'>" +
+        "<div class='when'>" + p.hc.icon + " " + (dt.getMonth() + 1) + "/" + dt.getDate() + "（" + WD[dt.getDay()] + "）" + (ev.t ? " " + ev.t : "（終日）") +
+        " <span class='who' style='background:" + p.hc.color + ";color:#fff;font-weight:bold'>" + p.hc.cat + "</span></div>" +
+        "<div class='what'>" + esc(main) +
+        (ev.who && ev.who !== "二人" ? "<span class='who" + (ev.who === "香奈" ? " kana" : "") + "'>" + esc(ev.who) + "</span>" : "") + "</div>" +
+        (ev.src === "work" && ev.sub ? "<div style='font-size:2.35vh;color:#c6d4f2;margin-top:0.4vh;line-height:1.4'>" + esc(ev.sub) + "</div>" : "") +
+        "</div>";
+    }
+    box.innerHTML = html;
+  }
   function renderUpcoming() {
     var now = new Date();
     var todayKey = dateKey(now);
@@ -469,6 +504,7 @@
         (e.sub ? "<div style='font-size:2.35vh;color:#c6d4f2;margin-top:0.4vh;line-height:1.4'>" + esc(e.sub) + "</div>" : "") + "</div>";
     }
     document.getElementById("upcoming").innerHTML = html;
+    renderHighlights();
   }
 
   // ---- TODO / チェック / 伝言 ----
