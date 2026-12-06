@@ -42,7 +42,7 @@
   .card-garbage.resource { background: linear-gradient(135deg, #1d9e57, #43c465); }
   .card-garbage.nonburn { background: linear-gradient(135deg, #2456c8, #4a90d9); }
   .card-tomorrow { background: linear-gradient(135deg, #0f766e, #14b8a6); flex: 0.90 1 0; margin-bottom: 0.7vh; }
-  .big-clock { font-size: 7.6vh; line-height: 1.05; font-weight: bold; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 3px 10px rgba(0,0,0,0.35); }
+  .big-clock { font-size: 7.0vh; line-height: 1.05; font-weight: bold; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 3px 10px rgba(0,0,0,0.35); }
   .date-line { font-size: 3vh; margin-top: 0.3vh; white-space: nowrap; }
   .label { font-size: 2.5vh; font-weight: bold; letter-spacing: 1px; opacity: 0.92; margin-bottom: 0.8vh; white-space: nowrap; overflow: hidden; }
   .now-line { white-space: nowrap; line-height: 1.05; }
@@ -167,7 +167,9 @@
 .lab-more { color: #9fb4dd; background: none; }
 .lab-shift { background: rgba(77,171,247,0.5); color: #dceeff; font-weight: bold; }
 .lab-kana { background: rgba(230,73,128,0.45); color: #ffe0ec; }
-.hp-line { font-size: 2.45vh; line-height: 1.45; padding: 0.45vh 0.2vh; border-bottom: 1px solid rgba(255,255,255,0.08); }
+#home-plans { background: linear-gradient(135deg, rgba(123,47,247,0.35), rgba(230,73,128,0.28)); border: 2px solid rgba(230,73,128,0.65); box-shadow: 0 0 18px rgba(230,73,128,0.25); }
+.hp-label { font-size: 2.9vh; font-weight: bold; letter-spacing: 1px; margin-bottom: 0.7vh; color: #ffd7e8; }
+.hp-line { font-size: 2.6vh; line-height: 1.45; padding: 0.45vh 0.2vh; border-bottom: 1px solid rgba(255,255,255,0.08); }
 .hp-line:last-child { border-bottom: none; }
 .hp-who { font-weight: bold; color: #9db2d9; margin-right: 0.6vh; }
 .hp-couple { background: rgba(230,73,128,0.16); border-radius: 0.8vh; padding-left: 0.8vh; }
@@ -197,6 +199,10 @@
         <div class="hourly" id="hourly"></div>
       </div>
     </div>
+    <div class="card" id="home-plans" style="display:none">
+      <div class="hp-label">📅 今日・明日の予定</div>
+      <div id="home-plans-body"></div>
+    </div>
     <div class="row">
       <div class="card card-garbage left" id="garbage-card">
         <div class="label">🗑 ゴミ出し（南小岩5〜8丁目 ・ 朝8:00まで）</div>
@@ -214,10 +220,6 @@
         <div class="rainbar-bg"><div class="rainbar" id="rainbar"></div></div>
         <div class="rainbar-label" id="rainbar-label">降水確率 最大 --%</div>
       </div>
-    </div>
-    <div class="card" id="home-plans" style="display:none">
-      <div class="label">📅 今日・明日の予定</div>
-      <div id="home-plans-body"></div>
     </div>
     <div class="footer">
       <div class="updated" id="footer">fridge-dashboard</div>
