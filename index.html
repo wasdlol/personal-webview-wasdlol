@@ -105,6 +105,18 @@
   table.cal td .dot { display: block; font-size: 1.55vh; line-height: 1.1; height: 1.8vh; }
   .cal-legend { font-size: 2.15vh; color: #c6d4f2; margin-top: 1vh; line-height: 1.5; }
   .upcoming-title { font-size: 3.2vh; font-weight: bold; margin: 1.4vh 0 0.9vh; }
+  .tab-btn .badge {
+    display: none; background: #ff4757; color: #fff; border-radius: 999px;
+    font-size: 1.9vh; padding: 0.1vh 1.6vw; margin-left: 1vw; vertical-align: middle;
+  }
+  .item.new { background: rgba(255, 209, 102, 0.30); border: 2px solid #ffd166; }
+  .newtag { color: #ffd166; font-weight: bold; font-size: 2.2vh; margin-right: 2vw; }
+  .newbanner {
+    display: none; background: #ff4757; color: #fff; border-radius: 14px;
+    font-size: 3.2vh; font-weight: bold; text-align: center; padding: 1vh 2vw; margin-bottom: 1.1vh;
+    animation: pulse 1.6s infinite;
+  }
+  @keyframes pulse { 0% { opacity: 1; } 50% { opacity: 0.55; } 100% { opacity: 1; } }
   @media (min-width: 900px) and (orientation: landscape) {
     body { display: block; padding: 2vh 2vw; height: auto; overflow: visible; }
     .view.active { display: block; }
@@ -146,13 +158,14 @@
 <body>
   <div class="tabbar">
     <div class="tab-btn active" data-view="view-home">🏠 ホーム</div>
-    <div class="tab-btn" data-view="view-cal">📅 予定</div>
-    <div class="tab-btn" data-view="view-todo">📝 TODO</div>
-    <div class="tab-btn" data-view="view-check">✔ チェック</div>
-    <div class="tab-btn" data-view="view-msg">💌 伝言</div>
+    <div class="tab-btn" data-view="view-cal">📅 予定<span class="badge" id="badge-cal"></span></div>
+    <div class="tab-btn" data-view="view-todo">📝 TODO<span class="badge" id="badge-todo"></span></div>
+    <div class="tab-btn" data-view="view-check">✔ チェック<span class="badge" id="badge-check"></span></div>
+    <div class="tab-btn" data-view="view-msg">💌 伝言<span class="badge" id="badge-msg"></span></div>
   </div>
 
   <div id="view-home" class="view active">
+    <div class="newbanner" id="newbanner"></div>
     <div class="row">
       <div class="card card-clock left">
         <div class="big-clock" id="clock">--:--</div>
@@ -384,7 +397,7 @@
       var parts = e.d.split("-");
       var dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
       var when = (e.d === todayKey) ? "今日" : (parseInt(parts[1], 10) + "/" + parseInt(parts[2], 10) + "（" + WD[dt.getDay()] + "）");
-      html += "<div class='item'><span class='ev-date'>" + esc(when) + (e.t ? " " + esc(e.t) : "") + "</span><br>" +
+      html += "<div class='item" + (e._new ? " new" : "") + "'><span class='ev-date'>" + (e._new ? "🆕 " : "") + esc(when) + (e.t ? " " + esc(e.t) : "") + "</span><br>" +
         esc(e.title) + (e.who ? "<span class='who" + (e.who === "香奈" ? " kana" : "") + "'>" + esc(e.who) + "</span>" : "") + "</div>";
     }
     document.getElementById("upcoming").innerHTML = html;
@@ -401,24 +414,81 @@
     for (var i = 0; i < items.length; i++) {
       var it = items[i];
       if (isMsg) {
-        html += "<div class='item'><div class='msg-from'>" + esc(it.from || "") + (it.at ? " ・ " + esc(it.at) : "") + "</div>" +
+        html += "<div class='item" + (it._new ? " new" : "") + "'><div class='msg-from'>" + (it._new ? "<span class='newtag'>🆕</span>" : "") + esc(it.from || "") + (it.at ? " ・ " + esc(it.at) : "") + "</div>" +
           "<div class='msg-text'>" + esc(it.text) + "</div></div>";
       } else {
-        html += "<div class='item" + (it.done ? " done" : "") + "'><span class='box'>" + (it.done ? "☑" : "☐") + "</span>" +
-          "<span class='txt'>" + esc(it.text) + (it.who ? "<span class='who" + (it.who === "香奈" ? " kana" : "") + "'>" + esc(it.who) + "</span>" : "") + "</span></div>";
+        html += "<div class='item" + (it.done ? " done" : "") + (it._new ? " new" : "") + "'><span class='box'>" + (it.done ? "☑" : "☐") + "</span>" +
+          "<span class='txt'>" + (it._new ? "<span class='newtag'>🆕</span>" : "") + esc(it.text) + (it.who ? "<span class='who" + (it.who === "香奈" ? " kana" : "") + "'>" + esc(it.who) + "</span>" : "") + "</span></div>";
       }
     }
     el.innerHTML = html;
   }
+
+  // ---- 新着検知（localStorageに既見キーを保存） ----
+  var SEEN = {};
+  try { SEEN = JSON.parse(localStorage.getItem("fd_seen") || "{}"); } catch (e) { SEEN = {}; }
+  var NEWCOUNT = { cal: 0, todo: 0, check: 0, msg: 0 };
+  function keyOf(kind, it) {
+    if (kind === "cal") { return "c|" + it.d + "|" + (it.t || "") + "|" + it.title; }
+    if (kind === "msg") { return "m|" + (it.from || "") + "|" + (it.at || "") + "|" + it.text; }
+    return kind + "|" + it.text;
+  }
+  function markSeen(kind, items) {
+    var now = new Date().getTime();
+    var fresh = (Object.keys(SEEN).length === 0);
+    var count = 0;
+    for (var i = 0; i < items.length; i++) {
+      var k = keyOf(kind, items[i]);
+      if (!SEEN[k]) {
+        SEEN[k] = now;
+        if (!fresh) { items[i]._new = true; count++; }
+      } else if (now - SEEN[k] < 1800000) {
+        items[i]._new = true; count++;
+      }
+    }
+    // 2日より古い既見キーは掃除
+    for (var key in SEEN) { if (now - SEEN[key] > 172800000) { delete SEEN[key]; } }
+    try { localStorage.setItem("fd_seen", JSON.stringify(SEEN)); } catch (e) {}
+    return count;
+  }
+  function updateBadges() {
+    var map = { "badge-cal": NEWCOUNT.cal, "badge-todo": NEWCOUNT.todo, "badge-check": NEWCOUNT.check, "badge-msg": NEWCOUNT.msg };
+    var total = 0;
+    for (var id in map) {
+      var el = document.getElementById(id);
+      if (el) { el.innerHTML = map[id] > 0 ? map[id] : ""; el.style.display = map[id] > 0 ? "inline-block" : "none"; }
+      total += map[id];
+    }
+    var b = document.getElementById("newbanner");
+    if (b) {
+      if (total > 0) {
+        var parts = [];
+        if (NEWCOUNT.cal > 0) { parts.push("予定" + NEWCOUNT.cal + "件"); }
+        if (NEWCOUNT.todo > 0) { parts.push("TODO " + NEWCOUNT.todo + "件"); }
+        if (NEWCOUNT.check > 0) { parts.push("チェック" + NEWCOUNT.check + "件"); }
+        if (NEWCOUNT.msg > 0) { parts.push("伝言" + NEWCOUNT.msg + "件"); }
+        b.innerHTML = "🔔 新しい入力があります（" + parts.join(" ・ ") + "）";
+        b.style.display = "block";
+      } else { b.style.display = "none"; }
+    }
+  }
   function renderData() {
+    var upcoming = [];
+    var tk = dateKey(new Date());
+    for (var u = 0; u < DATA.events.length; u++) { if (DATA.events[u].d >= tk) { upcoming.push(DATA.events[u]); } }
+    NEWCOUNT.cal = markSeen("cal", upcoming);
+    NEWCOUNT.todo = markSeen("todo", DATA.todos);
+    NEWCOUNT.check = markSeen("check", DATA.checks);
+    NEWCOUNT.msg = markSeen("msg", DATA.messages);
     renderCalendar();
     renderItems("todo-list", DATA.todos, false);
     renderItems("check-list", DATA.checks, false);
     renderItems("msg-list", DATA.messages.slice ? DATA.messages.slice().reverse() : DATA.messages, true);
+    updateBadges();
   }
   function loadData() {
     var xhr = new XMLHttpRequest();
-    xhr.open("GET", DATA_URL + "?t=" + Math.floor(new Date().getTime() / 600000), true);
+    xhr.open("GET", DATA_URL + "?t=" + new Date().getTime(), true);
     xhr.onreadystatechange = function () {
       if (xhr.readyState !== 4) { return; }
       if (xhr.status === 200) {
@@ -502,7 +572,7 @@
   renderData();
   loadData();
   setInterval(tickClock, 20000);
-  setInterval(loadData, 600000);
+  setInterval(loadData, 60000);
   loadWeather();
   setInterval(loadWeather, 1800000);
   setTimeout(function () { location.reload(); }, 3600000);
