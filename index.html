@@ -35,19 +35,19 @@
     overflow: hidden; display: flex; flex-direction: column; justify-content: center;
     min-height: 0;
   }
-  .card-clock { background: linear-gradient(135deg, #3b2fb8, #7b2ff7); text-align: center; flex: 0.70 1 0; }
-  .card-weather { background: linear-gradient(135deg, #0f6fb8, #29b6e8); flex: 1.50 1 0; }
-  .card-garbage { background: linear-gradient(135deg, #5a6472, #39424f); flex: 0.95 1 0; }
+  .card-clockbar { background: linear-gradient(135deg, #3b2fb8, #7b2ff7); flex: 0 0 auto; flex-direction: row; align-items: baseline; justify-content: center; gap: 2.5vw; padding: 0.9vh 4vw; }
+  .card-weather { background: linear-gradient(135deg, #0f6fb8, #29b6e8); flex: 1 1 auto; }
+  .card-garbage { background: linear-gradient(135deg, #5a6472, #39424f); flex: 0 0 auto; }
   .card-garbage.burn { background: linear-gradient(135deg, #e25822, #f59d2a); }
   .card-garbage.resource { background: linear-gradient(135deg, #1d9e57, #43c465); }
   .card-garbage.nonburn { background: linear-gradient(135deg, #2456c8, #4a90d9); }
   .card-tomorrow { background: linear-gradient(135deg, #0f766e, #14b8a6); flex: 0.90 1 0; margin-bottom: 0.7vh; }
-  .big-clock { font-size: 7.0vh; line-height: 1.05; font-weight: bold; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 3px 10px rgba(0,0,0,0.35); }
-  .date-line { font-size: 3vh; margin-top: 0.3vh; white-space: nowrap; }
+  .big-clock { font-size: 4.8vh; line-height: 1.1; font-weight: bold; letter-spacing: 1px; white-space: nowrap; text-shadow: 0 3px 10px rgba(0,0,0,0.35); }
+  .date-line { font-size: 2.7vh; white-space: nowrap; }
   .label { font-size: 2.5vh; font-weight: bold; letter-spacing: 1px; opacity: 0.92; margin-bottom: 0.8vh; white-space: nowrap; overflow: hidden; }
   .now-line { white-space: nowrap; line-height: 1.05; }
   .now-line .now-icon { font-size: 8.6vh; vertical-align: middle; text-shadow: 0 3px 10px rgba(0,0,0,0.3); }
-  .now-line .now-temp { font-size: 8.6vh; font-weight: bold; vertical-align: middle; }
+  .now-line .now-temp { font-size: 6.4vh; font-weight: bold; vertical-align: middle; }
   .now-line .now-temp .deg { font-size: 4vh; }
   .now-line .now-desc { font-size: 5.2vh; font-weight: bold; vertical-align: middle; }
   .hi-lo { font-size: 2.85vh; margin-top: 0.7vh; white-space: nowrap; }
@@ -64,7 +64,9 @@
   .garbage-text { float: left; width: 83%; padding-left: 2vw; }
   .garbage-main { font-size: 4.9vh; font-weight: bold; line-height: 1.2; white-space: nowrap; text-shadow: 0 2px 8px rgba(0,0,0,0.3); }
   .garbage-sub { font-size: 2.6vh; line-height: 1.35; margin-top: 0.5vh; white-space: nowrap; overflow: hidden; }
-  .tomorrow-main { font-size: 4.4vh; font-weight: bold; line-height: 1.25; white-space: nowrap; }
+  .tmr-line { margin-top: 1vh; border-top: 1px solid rgba(255,255,255,0.35); padding-top: 0.9vh; }
+.tmr-label { font-size: 2.5vh; font-weight: bold; margin-right: 1.5vw; }
+.tomorrow-main { font-size: 3.4vh; font-weight: bold; line-height: 1.25; white-space: nowrap; }
   .rainbar-bg { background: rgba(255,255,255,0.25); border-radius: 999px; height: 2.1vh; margin-top: 0.9vh; overflow: hidden; }
   .rainbar { background: #ffe45e; height: 2.1vh; border-radius: 999px; width: 0%; }
   .rainbar-label { font-size: 2.5vh; margin-top: 0.5vh; white-space: nowrap; }
@@ -187,38 +189,31 @@
 
   <div id="view-home" class="view active">
     <div class="newbanner" id="newbanner"></div>
-    <div class="row">
-      <div class="card card-clock left">
-        <div class="big-clock" id="clock">--:--</div>
-        <div class="date-line" id="dateline">----</div>
-      </div>
-      <div class="card card-weather right">
-        <div class="label">🌍 南小岩の天気</div>
-        <div class="now-line"><span class="now-icon" id="nowicon">☀</span> <span class="now-temp"><span id="nowtemp">--</span><span class="deg">°C</span></span> <span class="now-desc" id="nowdesc">読み込み中…</span></div>
-        <div class="hi-lo" id="hilo">今日 --° / --°</div>
-        <div class="hourly" id="hourly"></div>
-      </div>
+    <div class="card card-clockbar">
+      <span class="big-clock" id="clock">--:--</span>
+      <span class="date-line" id="dateline">----</span>
+    </div>
+    <div class="card card-weather">
+      <div class="label">🌍 南小岩の天気</div>
+      <div class="now-line"><span class="now-icon" id="nowicon">☀</span> <span class="now-temp"><span id="nowtemp">--</span><span class="deg">°C</span></span> <span class="now-desc" id="nowdesc">読み込み中…</span></div>
+      <div class="hi-lo" id="hilo">今日 --° / --°</div>
+      <div class="hourly" id="hourly"></div>
+      <div class="tmr-line"><span class="tmr-label">🌂 明日</span><span class="tomorrow-main" id="tomorrow">読み込み中…</span></div>
+      <div class="rainbar-bg"><div class="rainbar" id="rainbar"></div></div>
+      <div class="rainbar-label" id="rainbar-label">降水確率 最大 --%</div>
     </div>
     <div class="card" id="home-plans" style="display:none">
       <div class="hp-label">📅 今日・明日の予定</div>
       <div id="home-plans-body"></div>
     </div>
-    <div class="row">
-      <div class="card card-garbage left" id="garbage-card">
-        <div class="label">🗑 ゴミ出し（南小岩5〜8丁目 ・ 朝8:00まで）</div>
-        <div class="garbage-top">
-          <div class="garbage-icon" id="garbage-icon">✔</div>
-          <div class="garbage-text">
-            <div class="garbage-main" id="garbage-main">—</div>
-            <div class="garbage-sub" id="garbage-sub"></div>
-          </div>
+    <div class="card card-garbage" id="garbage-card">
+      <div class="label">🗑 ゴミ出し（南小岩5〜8丁目 ・ 朝8:00まで）</div>
+      <div class="garbage-top">
+        <div class="garbage-icon" id="garbage-icon">✔</div>
+        <div class="garbage-text">
+          <div class="garbage-main" id="garbage-main">—</div>
+          <div class="garbage-sub" id="garbage-sub"></div>
         </div>
-      </div>
-      <div class="card card-tomorrow right">
-        <div class="label">🌂 明日の天気</div>
-        <div class="tomorrow-main" id="tomorrow">読み込み中…</div>
-        <div class="rainbar-bg"><div class="rainbar" id="rainbar"></div></div>
-        <div class="rainbar-label" id="rainbar-label">降水確率 最大 --%</div>
       </div>
     </div>
     <div class="footer">
