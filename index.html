@@ -154,7 +154,10 @@
     table.cal th { font-size: 20px; }
   }
 .cal-lab { font-size: 1.45vh; line-height: 1.3; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; border-radius: 0.5vh; padding: 0 0.3vh; margin-top: 0.25vh; text-align: left; font-weight: normal; }
-.lab-work { background: rgba(124,93,250,0.5); color: #e6e0ff; }
+.lab-work { background: rgba(124,93,250,0.5); color: #e6e0ff; margin-left: 2px; margin-right: 2px; }
+.lab-work.span-s { margin-right: 0; border-radius: 0.5vh 0 0 0.5vh; }
+.lab-work.span-m { margin-left: 0; margin-right: 0; border-radius: 0; opacity: 0.8; }
+.lab-work.span-e { margin-left: 0; border-radius: 0 0.5vh 0.5vh 0; }
 .lab-hol { background: rgba(250,82,82,0.4); color: #ffd7d7; }
 .lab-ev { background: rgba(32,201,151,0.4); color: #d3f9ec; }
 .lab-more { color: #9fb4dd; background: none; }
@@ -370,8 +373,7 @@
     for (i = 0; i < evs.length; i++) {
       e = evs[i];
       if (e.src === "work") {
-        var ph = placeHint(e.sub);
-        labels.push({ t: "仕事" + (ph ? "・" + ph : ""), c: "lab-work" });
+        labels.push({ t: e.head || "仕事", c: "lab-work" + (e.span ? " span-" + e.span : "") });
       } else if (e.who === "祝日") {
         labels.push({ t: e.title, c: "lab-hol" });
       } else {

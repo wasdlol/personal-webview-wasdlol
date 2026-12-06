@@ -57,19 +57,35 @@ by_day = {}
 for e in lst.get("items", []):
     s = e.get("start", {}); en = e.get("end", {})
     if "date" in s:
-        d = s["date"]; st = None; et = None
+        # all-day: expand multi-day events (e.g. hotel stays) across every day
+        d0 = datetime.date.fromisoformat(s["date"])
+        d1 = datetime.date.fromisoformat(en["date"])
+        days = []
+        cur = d0
+        while cur < d1:
+            days.append(cur.isoformat()); cur += datetime.timedelta(days=1)
+        st = None; et = None
     else:
         st = datetime.datetime.fromisoformat(s["dateTime"]).astimezone(JST)
         et = datetime.datetime.fromisoformat(en["dateTime"]).astimezone(JST)
-        d = st.strftime("%Y-%m-%d")
-    rec = by_day.setdefault(d, {"n": 0, "first": None, "last": None, "items": []})
-    rec["n"] += 1
-    rec["items"].append({"title": e.get("summary", ""), "allDay": "date" in s,
-                         "start": st.strftime("%H:%M") if st else "",
-                         "location": e.get("location", "")})
-    if st:
-        if rec["first"] is None or st < rec["first"]: rec["first"] = st
-        if rec["last"] is None or et > rec["last"]: rec["last"] = et
+        days = [st.strftime("%Y-%m-%d")]
+    for d in days:
+        rec = by_day.setdefault(d, {"n": 0, "first": None, "last": None, "items": []})
+        rec["n"] += 1
+        rec["items"].append({"title": e.get("summary", ""), "allDay": "date" in s,
+                             "start": st.strftime("%H:%M") if st else "",
+                             "location": e.get("location", "")})
+        if st:
+            if rec["first"] is None or st < rec["first"]: rec["first"] = st
+            if rec["last"] is None or et > rec["last"]: rec["last"] = et
+
+def short_head(it):
+    t = it["title"]
+    if t.startswith("Stay at") or "ホテル" in t:
+        return "清水・宿泊" if ("清水" in t or "清水" in it["location"]) else "宿泊"
+    t = t.split("＠")[0].split("（")[0].split("(")[0].strip()
+    return t[:8] if t else "仕事"
+
 work_events = []
 KEYWORDS = ("現場", "出張", "移動", "訪問", "来訪", "来客", "来社", "Stay", "stay", "Field", "宿泊", "ホテル", "実証")
 for d in sorted(by_day):
@@ -79,40 +95,64 @@ for d in sorted(by_day):
     used = set()
     def add(i, label):
         if i not in used and len(picked) < 3:
-            used.add(i); picked.append((items[i]["start"] or "00:00", label))
-    # few events: list them all, in time order
+            used.add(i); picked.append((items[i]["start"] or "00:00", label, i))
     if rec["n"] <= 3:
         for i, it in enumerate(items):
             lab = it["title"] + ("（" + it["location"] + "）" if it["location"] else "") if it["allDay"] else it["start"] + " " + it["title"] + ("＠" + it["location"] if it["location"] else "")
             add(i, lab)
-    # 1) all-day events first (trips / overnight stays)
     for i, it in enumerate(items):
         if it["allDay"]:
             lab = it["title"] + ("（" + it["location"] + "）" if it["location"] else "")
             add(i, lab)
-    # 2) events outside the office (location not office room / online)
     for i, it in enumerate(items):
         if it["allDay"]: continue
         loc = it["location"]
         if loc and "東日本橋" not in loc and "Teams" not in loc and "Zoom" not in loc and "zoom" not in loc:
             add(i, it["start"] + " " + it["title"] + "＠" + loc)
-    # 3) keyword events (field work, trips, visitors)
     for i, it in enumerate(items):
         if it["allDay"]: continue
         if any(k in it["title"] for k in KEYWORDS):
             add(i, it["start"] + " " + it["title"] + ("＠" + it["location"] if it["location"] and "東日本橋" not in it["location"] else ""))
     rest = rec["n"] - len(used)
     picked.sort()
-    sub = " ・ ".join(lab for _, lab in picked)
+    sub = " ・ ".join(lab for _, lab, _ in picked)
     if rest > 0:
         sub = (sub + " ・ " if sub else "") + "ほか" + str(rest) + "件"
+    # headline: field/trip/all-day items first, then a stay, then anything
+    head = "仕事"
+    for _, _, i in picked:
+        it = items[i]
+        if ("Field" in it["title"] or "現場" in it["title"] or "出張" in it["title"]
+                or (it["allDay"] and "ホテル" not in it["title"] and not it["title"].startswith("Stay"))):
+            head = short_head(it); break
+    if head == "仕事":
+        for _, _, i in picked:
+            h = short_head(items[i])
+            if h in ("宿泊", "清水・宿泊"):
+                head = h; break
+    if head == "仕事" and picked:
+        head = short_head(items[picked[0][2]])
     if rec["first"]:
         title = f"仕事 {rec['n']}件（{rec['first'].strftime('%H:%M')}〜{rec['last'].strftime('%H:%M')}）"
         t = rec["first"].strftime("%H:%M")
     else:
         title = f"仕事 {rec['n']}件（終日）"
         t = ""
-    work_events.append({"d": d, "t": t, "title": title, "who": "仕事", "src": "work", "sub": sub})
+    work_events.append({"d": d, "t": t, "title": title, "who": "仕事", "src": "work", "sub": sub, "head": head})
+
+# span pass: consecutive days with the same headline form one run
+i = 0
+while i < len(work_events):
+    j = i
+    while (j + 1 < len(work_events)
+           and work_events[j + 1]["head"] == work_events[i]["head"]
+           and work_events[i]["head"] not in ("仕事",)
+           and (datetime.date.fromisoformat(work_events[j + 1]["d"]) - datetime.date.fromisoformat(work_events[j]["d"])).days == 1):
+        j += 1
+    if j > i:
+        for k in range(i, j + 1):
+            work_events[k]["span"] = "s" if k == i else ("e" if k == j else "m")
+    i = j + 1
 
 with open(DATA) as f:
     data = json.load(f)
