@@ -167,6 +167,11 @@
 .lab-more { color: #9fb4dd; background: none; }
 .lab-shift { background: rgba(77,171,247,0.5); color: #dceeff; font-weight: bold; }
 .lab-kana { background: rgba(230,73,128,0.45); color: #ffe0ec; }
+.hp-line { font-size: 2.45vh; line-height: 1.45; padding: 0.45vh 0.2vh; border-bottom: 1px solid rgba(255,255,255,0.08); }
+.hp-line:last-child { border-bottom: none; }
+.hp-who { font-weight: bold; color: #9db2d9; margin-right: 0.6vh; }
+.hp-couple { background: rgba(230,73,128,0.16); border-radius: 0.8vh; padding-left: 0.8vh; }
+.hp-day { color: #ffd43b; font-weight: bold; margin-right: 0.4vh; }
 </style>
 </head>
 <body>
@@ -209,6 +214,10 @@
         <div class="rainbar-bg"><div class="rainbar" id="rainbar"></div></div>
         <div class="rainbar-label" id="rainbar-label">降水確率 最大 --%</div>
       </div>
+    </div>
+    <div class="card" id="home-plans" style="display:none">
+      <div class="label">📅 今日・明日の予定</div>
+      <div id="home-plans-body"></div>
     </div>
     <div class="footer">
       <div class="updated" id="footer">fridge-dashboard</div>
@@ -594,6 +603,39 @@
       } else { b.style.display = "none"; }
     }
   }
+  function hpLine(e, dayLabel) {
+    var main = e.src === "work" ? ((e.head || "") + "（" + e.title + "）") : e.title;
+    var extra = "";
+    var sc = e.src !== "work" ? shiftCode(e.title) : null;
+    if (sc) { extra = " <span class='who' style='background:#4dabf7;color:#0b2a4a;font-weight:bold'>" + (SHIFT_MEAN[sc] || "シフト") + "</span>"; }
+    if (isTripEv(e)) { extra += " <span class='who' style='background:#f59f00;color:#3d2e00;font-weight:bold'>🧳出張</span>"; }
+    return "<span class='hp-day'>" + dayLabel + "</span>" + (e.t ? esc(e.t) + " " : "") + esc(main) + extra;
+  }
+  function renderHomePlans() {
+    var card = document.getElementById("home-plans");
+    var body = document.getElementById("home-plans-body");
+    if (!card || !body) { return; }
+    var now = new Date();
+    var tk = dateKey(now);
+    var tm = dateKey(new Date(now.getFullYear(), now.getMonth(), now.getDate() + 1));
+    var couple = [], wani = [], kana = [], i, e, dl;
+    for (i = 0; i < DATA.events.length; i++) {
+      e = DATA.events[i];
+      if (e.d !== tk && e.d !== tm) { continue; }
+      if (e.who === "祝日") { continue; }
+      dl = e.d === tk ? "今日" : "明日";
+      if (e.who === "二人") { couple.push({ e: e, dl: dl }); }
+      else if (e.who === "香奈") { kana.push({ e: e, dl: dl }); }
+      else { wani.push({ e: e, dl: dl }); }
+    }
+    if (!couple.length && !wani.length && !kana.length) { card.style.display = "none"; return; }
+    var html = "", j;
+    for (j = 0; j < couple.length; j++) { html += "<div class='hp-line hp-couple'>💑 " + hpLine(couple[j].e, couple[j].dl) + "</div>"; }
+    for (j = 0; j < wani.length; j++) { html += "<div class='hp-line'><span class='hp-who'>わに</span>" + hpLine(wani[j].e, wani[j].dl) + "</div>"; }
+    for (j = 0; j < kana.length; j++) { html += "<div class='hp-line'><span class='hp-who'>香奈</span>" + hpLine(kana[j].e, kana[j].dl) + "</div>"; }
+    body.innerHTML = html;
+    card.style.display = "";
+  }
   function renderData() {
     var upcoming = [];
     var tk = dateKey(new Date());
@@ -603,6 +645,7 @@
     NEWCOUNT.check = markSeen("check", DATA.checks);
     NEWCOUNT.msg = markSeen("msg", DATA.messages);
     renderCalendar();
+    renderHomePlans();
     renderItems("todo-list", DATA.todos, false);
     renderItems("check-list", DATA.checks, false);
     renderItems("msg-list", DATA.messages.slice ? DATA.messages.slice().reverse() : DATA.messages, true);
