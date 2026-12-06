@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-06 14:25",
+  "updated": "2026-12-06 14:26",
   "events": [
     {
       "d": "2026-12-07",
@@ -8,7 +8,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "東大 ・ 10:00 移動 ・ 17:00 移動 ・ ほか3件",
-      "head": "東大"
+      "head": "東大",
+      "trip": false
     },
     {
       "d": "2026-12-09",
@@ -17,7 +18,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "09:00 SBIR実証実験Meeting",
-      "head": "SBIR実証実験"
+      "head": "SBIR実証実験",
+      "trip": false
     },
     {
       "d": "2026-12-10",
@@ -26,7 +28,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "14:00 株式会社昌新 松原 様 （来社：Impact Subsea紹介）＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20) ・ 18:15 評価面談＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20)",
-      "head": "株式会社昌新 松"
+      "head": "株式会社昌新 松",
+      "trip": false
     },
     {
       "d": "2026-12-11",
@@ -35,7 +38,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "ダイバーライト松下さんに確認 ・ 巻研荷物受け取り？ ・ ほか3件",
-      "head": "ダイバーライト松"
+      "head": "ダイバーライト松",
+      "trip": false
     },
     {
       "d": "2026-12-13",
@@ -44,7 +48,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "Stay at ホテルマイステイズ清水（〒424-0816 静岡県静岡市清水区真砂町１－２３） ・ 12:00 移動？",
-      "head": "清水・宿泊"
+      "head": "清水・宿泊",
+      "trip": true
     },
     {
       "d": "2026-12-14",
@@ -54,6 +59,7 @@
       "src": "work",
       "sub": "Stay at ホテルマイステイズ清水（〒424-0816 静岡県静岡市清水区真砂町１－２３） ・ 07:00 Field清水(SBIR実証実験)",
       "head": "Field清水",
+      "trip": true,
       "span": "s"
     },
     {
@@ -64,6 +70,7 @@
       "src": "work",
       "sub": "Stay at ホテルマイステイズ清水（〒424-0816 静岡県静岡市清水区真砂町１－２３） ・ 07:00 Field清水(SBIR実証実験)",
       "head": "Field清水",
+      "trip": true,
       "span": "m"
     },
     {
@@ -74,6 +81,7 @@
       "src": "work",
       "sub": "Stay at ホテルマイステイズ清水（〒424-0816 静岡県静岡市清水区真砂町１－２３） ・ 07:00 Field清水(SBIR実証/見学会)",
       "head": "Field清水",
+      "trip": true,
       "span": "m"
     },
     {
@@ -84,6 +92,7 @@
       "src": "work",
       "sub": "Stay at ホテルマイステイズ清水（〒424-0816 静岡県静岡市清水区真砂町１－２３） ・ 07:00 Field清水(SBIR実証実験)",
       "head": "Field清水",
+      "trip": true,
       "span": "m"
     },
     {
@@ -94,6 +103,7 @@
       "src": "work",
       "sub": "Stay at ホテルマイステイズ清水（〒424-0816 静岡県静岡市清水区真砂町１－２３） ・ 07:00 Field清水(SBIR実証実験) ・ ほか3件",
       "head": "Field清水",
+      "trip": true,
       "span": "e"
     },
     {
@@ -103,7 +113,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "13:00 全社会議",
-      "head": "全社会議"
+      "head": "全社会議",
+      "trip": false
     },
     {
       "d": "2026-12-23",
@@ -112,7 +123,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "11:30 AUV自己位置推定mtg＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20)",
-      "head": "AUV自己位置推"
+      "head": "AUV自己位置推",
+      "trip": false
     },
     {
       "d": "2026-12-24",
@@ -121,7 +133,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "15:00 開発大掃除＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20)",
-      "head": "開発大掃除"
+      "head": "開発大掃除",
+      "trip": false
     },
     {
       "d": "2026-12-25",
@@ -137,7 +150,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "16:00 AUV mtg＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20) ・ 17:00 巡航型AUV勉強会＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20) ・ 19:00 rakuro,redmine,従事日誌",
-      "head": "AUV mtg"
+      "head": "AUV mtg",
+      "trip": false
     },
     {
       "d": "2026-12-30",
@@ -146,7 +160,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "11:30 AUV自己位置推定mtg＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20)",
-      "head": "AUV自己位置推"
+      "head": "AUV自己位置推",
+      "trip": false
     },
     {
       "d": "2026-12-31",
@@ -169,7 +184,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "16:00 AUV mtg＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20) ・ 19:00 rakuro,redmine,従事日誌",
-      "head": "AUV mtg"
+      "head": "AUV mtg",
+      "trip": false
     },
     {
       "d": "2027-01-02",
@@ -192,7 +208,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "11:30 AUV自己位置推定mtg＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20)",
-      "head": "AUV自己位置推"
+      "head": "AUV自己位置推",
+      "trip": false
     },
     {
       "d": "2027-01-08",
@@ -201,7 +218,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "16:00 AUV mtg＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20) ・ 17:00 巡航型AUV勉強会＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20) ・ 19:00 rakuro,redmine,従事日誌",
-      "head": "AUV mtg"
+      "head": "AUV mtg",
+      "trip": false
     },
     {
       "d": "2027-01-11",
@@ -217,7 +235,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "11:30 AUV自己位置推定mtg＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20)",
-      "head": "AUV自己位置推"
+      "head": "AUV自己位置推",
+      "trip": false
     },
     {
       "d": "2027-01-15",
@@ -226,7 +245,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "16:00 AUV mtg＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20) ・ 17:00 巡航型AUV勉強会＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20) ・ 19:00 rakuro,redmine,従事日誌",
-      "head": "AUV mtg"
+      "head": "AUV mtg",
+      "trip": false
     },
     {
       "d": "2027-01-20",
@@ -235,7 +255,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "11:30 AUV自己位置推定mtg＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20)",
-      "head": "AUV自己位置推"
+      "head": "AUV自己位置推",
+      "trip": false
     },
     {
       "d": "2027-01-22",
@@ -244,7 +265,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "16:00 AUV mtg＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20) ・ 17:00 巡航型AUV勉強会＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20) ・ 19:00 rakuro,redmine,従事日誌",
-      "head": "AUV mtg"
+      "head": "AUV mtg",
+      "trip": false
     },
     {
       "d": "2027-01-27",
@@ -253,7 +275,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "11:30 AUV自己位置推定mtg＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20)",
-      "head": "AUV自己位置推"
+      "head": "AUV自己位置推",
+      "trip": false
     },
     {
       "d": "2027-01-29",
@@ -262,7 +285,8 @@
       "who": "仕事",
       "src": "work",
       "sub": "16:00 AUV mtg＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20) ・ 17:00 巡航型AUV勉強会＠東日本橋-3-SHARK３B‐奥側の会議室(社外NG） (20) ・ 19:00 rakuro,redmine,従事日誌",
-      "head": "AUV mtg"
+      "head": "AUV mtg",
+      "trip": false
     },
     {
       "d": "2027-02-03",

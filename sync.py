@@ -138,7 +138,8 @@ for d in sorted(by_day):
     else:
         title = f"仕事 {rec['n']}件（終日）"
         t = ""
-    work_events.append({"d": d, "t": t, "title": title, "who": "仕事", "src": "work", "sub": sub, "head": head})
+    trip = any(it["title"].startswith("Stay") or "ホテル" in it["title"] or "出張" in it["title"] for it in items)
+    work_events.append({"d": d, "t": t, "title": title, "who": "仕事", "src": "work", "sub": sub, "head": head, "trip": trip})
 
 # span pass: consecutive days with the same headline form one run
 i = 0
