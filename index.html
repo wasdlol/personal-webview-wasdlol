@@ -457,7 +457,14 @@
       var e = DATA.events[i];
       if (e.d < tk) { continue; }
       var hc = highlightCat(e);
-      if (hc) { picks.push({ e: e, hc: hc }); }
+      if (!hc) { continue; }
+      var key = (e.src === "work" ? (e.head || e.title) : e.title) + "|" + hc.cat;
+      var last = picks[picks.length - 1];
+      if (last && last.key === key) {
+        var diff = (parseKey(e.d) - parseKey(last.endD)) / 86400000;
+        if (diff === 1) { last.endD = e.d; continue; }
+      }
+      picks.push({ e: e, hc: hc, key: key, endD: e.d });
       if (picks.length >= 6) { break; }
     }
     var box = document.getElementById("highlights");
@@ -467,8 +474,13 @@
       var p = picks[j], ev = p.e;
       var dt = parseKey(ev.d);
       var main = ev.src === "work" ? (ev.head || ev.title) : ev.title;
+      var range = "";
+      if (p.endD && p.endD !== ev.d) {
+        var ed = parseKey(p.endD);
+        range = "〜" + (ed.getMonth() + 1) + "/" + ed.getDate() + "（" + WD[ed.getDay()] + "）";
+      }
       html += "<div class='item' style='border-left: 0.8vh solid " + p.hc.color + "'>" +
-        "<div class='when'>" + p.hc.icon + " " + (dt.getMonth() + 1) + "/" + dt.getDate() + "（" + WD[dt.getDay()] + "）" + (ev.t ? " " + ev.t : "（終日）") +
+        "<div class='when'>" + p.hc.icon + " " + (dt.getMonth() + 1) + "/" + dt.getDate() + "（" + WD[dt.getDay()] + "）" + range + (range ? "" : (ev.t ? " " + ev.t : "（終日）")) +
         " <span class='who' style='background:" + p.hc.color + ";color:#fff;font-weight:bold'>" + p.hc.cat + "</span></div>" +
         "<div class='what'>" + esc(main) +
         (ev.who && ev.who !== "二人" ? "<span class='who" + (ev.who === "香奈" ? " kana" : "") + "'>" + esc(ev.who) + "</span>" : "") + "</div>" +
