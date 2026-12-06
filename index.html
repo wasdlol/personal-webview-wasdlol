@@ -264,6 +264,7 @@
       .replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
   }
   function dateKey(d) { return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
+  function parseKey(k) { var p = k.split("-"); return new Date(parseInt(p[0], 10), parseInt(p[1], 10) - 1, parseInt(p[2], 10)); }
 
   // ---- タブ切り替え ----
   var tabs = document.querySelectorAll(".tab-btn");
@@ -458,11 +459,16 @@
       if (!hc) { continue; }
       var key = (e.src === "work" ? (e.head || e.title) : e.title) + "|" + hc.cat;
       var last = picks[picks.length - 1];
-      if (last && last.key === key) {
+      if (last) {
         var diff = (parseKey(e.d) - parseKey(last.endD)) / 86400000;
-        if (diff === 1) { last.endD = e.d; continue; }
+        if (diff === 1 && (last.key === key || (last.hc.cat === "出張" && hc.cat === "出張"))) {
+          last.endD = e.d;
+          var lh = last.e.head || last.e.title;
+          if ((lh === "清水・宿泊" || lh === "宿泊") && (e.head || e.title) !== lh) { last.e = e; }
+          continue;
+        }
       }
-      picks.push({ e: e, hc: hc, key: key, endD: e.d });
+      picks.push({ e: e, hc: hc, key: key, endD: e.d, startD: e.d });
       if (picks.length >= 8) { break; }
     }
     var box = document.getElementById("highlights");
@@ -470,10 +476,10 @@
     var html = "";
     for (var j = 0; j < picks.length; j++) {
       var p = picks[j], ev = p.e;
-      var dt = parseKey(ev.d);
+      var dt = parseKey(p.startD || ev.d);
       var main = ev.src === "work" ? (ev.head || ev.title) : ev.title;
       var range = "";
-      if (p.endD && p.endD !== ev.d) {
+      if (p.endD && p.endD !== (p.startD || ev.d)) {
         var ed = parseKey(p.endD);
         range = "〜" + (ed.getMonth() + 1) + "/" + ed.getDate() + "（" + WD[ed.getDay()] + "）";
       }
