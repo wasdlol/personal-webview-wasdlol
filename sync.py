@@ -28,6 +28,8 @@ for e in agenda.get("events", []):
     else:
         local = e["event_starts_at"]["user_local"]  # 2026-12-06T12:33:03+09:00
         d = local[:10]; t = local[11:16]
+    if e.get("calendar") == "仕事（コピー）":
+        continue  # work copy must never reach the public fridge data file
     who = "祝日" if e.get("calendar") == "日本の祝日" else ""
     gcal_events.append({"d": d, "t": t, "title": title, "who": who, "src": "gcal"})
 
