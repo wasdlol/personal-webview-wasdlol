@@ -1,5 +1,5 @@
 {
-  "updated": "2026-12-07 01:46",
+  "updated": "2026-12-07 02:07",
   "events": [
     {
       "d": "2026-12-07",
@@ -145,6 +145,13 @@
     },
     {
       "d": "2026-12-25",
+      "t": "",
+      "title": "Christmas",
+      "who": "Holidays in Japan",
+      "src": "gcal"
+    },
+    {
+      "d": "2026-12-25",
       "t": "16:00",
       "title": "仕事 3件（16:00〜20:00）",
       "who": "仕事",
@@ -171,10 +178,24 @@
       "src": "gcal"
     },
     {
+      "d": "2026-12-31",
+      "t": "",
+      "title": "December 31 Bank Holiday",
+      "who": "Holidays in Japan",
+      "src": "gcal"
+    },
+    {
       "d": "2027-01-01",
       "t": "",
       "title": "元日",
       "who": "祝日",
+      "src": "gcal"
+    },
+    {
+      "d": "2027-01-01",
+      "t": "",
+      "title": "New Year's Day",
+      "who": "Holidays in Japan",
       "src": "gcal"
     },
     {
@@ -195,10 +216,24 @@
       "src": "gcal"
     },
     {
+      "d": "2027-01-02",
+      "t": "",
+      "title": "January 2 Bank Holiday",
+      "who": "Holidays in Japan",
+      "src": "gcal"
+    },
+    {
       "d": "2027-01-03",
       "t": "",
       "title": "銀行休業日",
       "who": "祝日",
+      "src": "gcal"
+    },
+    {
+      "d": "2027-01-03",
+      "t": "",
+      "title": "January 3 Bank Holiday",
+      "who": "Holidays in Japan",
       "src": "gcal"
     },
     {
@@ -226,6 +261,13 @@
       "t": "",
       "title": "成人の日",
       "who": "祝日",
+      "src": "gcal"
+    },
+    {
+      "d": "2027-01-11",
+      "t": "",
+      "title": "Coming of Age Day",
+      "who": "Holidays in Japan",
       "src": "gcal"
     },
     {
@@ -293,6 +335,13 @@
       "t": "",
       "title": "節分",
       "who": "祝日",
+      "src": "gcal"
+    },
+    {
+      "d": "2027-02-03",
+      "t": "",
+      "title": "Setsubun",
+      "who": "Holidays in Japan",
       "src": "gcal"
     }
   ],
