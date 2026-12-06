@@ -398,7 +398,8 @@
       var dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
       var when = (e.d === todayKey) ? "今日" : (parseInt(parts[1], 10) + "/" + parseInt(parts[2], 10) + "（" + WD[dt.getDay()] + "）");
       html += "<div class='item" + (e._new ? " new" : "") + "'><span class='ev-date'>" + (e._new ? "🆕 " : "") + esc(when) + (e.t ? " " + esc(e.t) : "") + "</span><br>" +
-        esc(e.title) + (e.who ? "<span class='who" + (e.who === "香奈" ? " kana" : "") + "'>" + esc(e.who) + "</span>" : "") + "</div>";
+        esc(e.title) + (e.who ? "<span class='who" + (e.who === "香奈" ? " kana" : "") + "'>" + esc(e.who) + "</span>" : "") +
+        (e.sub ? "<div style='font-size:2.35vh;color:#c6d4f2;margin-top:0.4vh;line-height:1.4'>" + esc(e.sub) + "</div>" : "") + "</div>";
     }
     document.getElementById("upcoming").innerHTML = html;
   }
@@ -475,7 +476,7 @@
   function renderData() {
     var upcoming = [];
     var tk = dateKey(new Date());
-    for (var u = 0; u < DATA.events.length; u++) { if (DATA.events[u].d >= tk) { upcoming.push(DATA.events[u]); } }
+    for (var u = 0; u < DATA.events.length; u++) { if (DATA.events[u].d >= tk && DATA.events[u].src !== "work") { upcoming.push(DATA.events[u]); } }
     NEWCOUNT.cal = markSeen("cal", upcoming);
     NEWCOUNT.todo = markSeen("todo", DATA.todos);
     NEWCOUNT.check = markSeen("check", DATA.checks);

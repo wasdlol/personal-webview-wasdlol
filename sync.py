@@ -62,21 +62,52 @@ for e in lst.get("items", []):
         st = datetime.datetime.fromisoformat(s["dateTime"]).astimezone(JST)
         et = datetime.datetime.fromisoformat(en["dateTime"]).astimezone(JST)
         d = st.strftime("%Y-%m-%d")
-    rec = by_day.setdefault(d, {"n": 0, "first": None, "last": None})
+    rec = by_day.setdefault(d, {"n": 0, "first": None, "last": None, "items": []})
     rec["n"] += 1
+    rec["items"].append({"title": e.get("summary", ""), "allDay": "date" in s,
+                         "start": st.strftime("%H:%M") if st else "",
+                         "location": e.get("location", "")})
     if st:
         if rec["first"] is None or st < rec["first"]: rec["first"] = st
         if rec["last"] is None or et > rec["last"]: rec["last"] = et
 work_events = []
+KEYWORDS = ("現場", "出張", "移動", "訪問", "来訪", "来客", "来社", "Stay", "stay", "Field", "宿泊", "ホテル", "実証")
 for d in sorted(by_day):
     rec = by_day[d]
+    items = rec["items"]
+    picked = []
+    used = set()
+    def add(i, label):
+        if i not in used and len(picked) < 3:
+            used.add(i); picked.append((items[i]["start"] or "00:00", label))
+    # 1) all-day events first (trips / overnight stays)
+    for i, it in enumerate(items):
+        if it["allDay"]:
+            lab = it["title"] + ("（" + it["location"] + "）" if it["location"] else "")
+            add(i, lab)
+    # 2) events outside the office (location not office room / online)
+    for i, it in enumerate(items):
+        if it["allDay"]: continue
+        loc = it["location"]
+        if loc and "東日本橋" not in loc and "Teams" not in loc and "Zoom" not in loc and "zoom" not in loc:
+            add(i, it["start"] + " " + it["title"] + "＠" + loc)
+    # 3) keyword events (field work, trips, visitors)
+    for i, it in enumerate(items):
+        if it["allDay"]: continue
+        if any(k in it["title"] for k in KEYWORDS):
+            add(i, it["start"] + " " + it["title"] + ("＠" + it["location"] if it["location"] and "東日本橋" not in it["location"] else ""))
+    rest = rec["n"] - len(used)
+    picked.sort()
+    sub = " ・ ".join(lab for _, lab in picked)
+    if rest > 0:
+        sub = (sub + " ・ " if sub else "") + "ほか" + str(rest) + "件"
     if rec["first"]:
         title = f"仕事 {rec['n']}件（{rec['first'].strftime('%H:%M')}〜{rec['last'].strftime('%H:%M')}）"
         t = rec["first"].strftime("%H:%M")
     else:
         title = f"仕事 {rec['n']}件（終日）"
         t = ""
-    work_events.append({"d": d, "t": t, "title": title, "who": "仕事", "src": "work"})
+    work_events.append({"d": d, "t": t, "title": title, "who": "仕事", "src": "work", "sub": sub})
 
 with open(DATA) as f:
     data = json.load(f)
