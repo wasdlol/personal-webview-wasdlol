@@ -35,7 +35,7 @@
     overflow: hidden; display: flex; flex-direction: column; justify-content: center;
     min-height: 0;
   }
-  .card-clockbar { background: linear-gradient(135deg, #3b2fb8, #7b2ff7); flex: 0 0 auto; flex-direction: row; align-items: baseline; justify-content: center; gap: 2.5vw; padding: 0.9vh 4vw; }
+  .card-clockbar { background: linear-gradient(135deg, #3b2fb8, #7b2ff7); flex: 0 0 auto; flex-direction: row; align-items: center; justify-content: center; gap: 2.5vw; padding: 0.9vh 4vw; }
   .card-weather { background: linear-gradient(135deg, #0f6fb8, #29b6e8); flex: 1 1 auto; }
   .card-garbage { background: linear-gradient(135deg, #5a6472, #39424f); flex: 0 0 auto; }
   .card-garbage.burn { background: linear-gradient(135deg, #e25822, #f59d2a); }
@@ -47,17 +47,17 @@
   .label { font-size: 2.5vh; font-weight: bold; letter-spacing: 1px; opacity: 0.92; margin-bottom: 0.8vh; white-space: nowrap; overflow: hidden; }
   .now-line { white-space: nowrap; line-height: 1.05; }
   .now-line .now-icon { font-size: 8.6vh; vertical-align: middle; text-shadow: 0 3px 10px rgba(0,0,0,0.3); }
-  .now-line .now-temp { font-size: 6.4vh; font-weight: bold; vertical-align: middle; }
+  .now-line .now-temp { font-size: 5.8vh; font-weight: bold; vertical-align: middle; }
   .now-line .now-temp .deg { font-size: 4vh; }
   .now-line .now-desc { font-size: 5.2vh; font-weight: bold; vertical-align: middle; }
   .hi-lo { font-size: 2.85vh; margin-top: 0.7vh; white-space: nowrap; }
   .hourly { margin-top: 1vh; overflow: hidden; }
   .hour-box {
     float: left; width: 15.9%; margin-right: 0.9%; background: rgba(255,255,255,0.18);
-    border-radius: 12px; text-align: center; padding: 0.65vh 0; font-size: 2.1vh; line-height: 1.35;
+    border-radius: 12px; text-align: center; padding: 0.5vh 0; font-size: 2.05vh; line-height: 1.22;
   }
   .hour-box:last-child { margin-right: 0; }
-  .hour-box .h-main { font-size: 2.7vh; font-weight: bold; white-space: nowrap; }
+  .hour-box .h-main { font-size: 2.5vh; font-weight: bold; white-space: nowrap; }
   .hour-box .h-rain { color: #dff3ff; font-size: 1.95vh; }
   .garbage-top { overflow: hidden; }
   .garbage-icon { float: left; font-size: 6.4vh; line-height: 1.15; width: 17%; text-align: center; }
@@ -601,7 +601,11 @@
     }
   }
   function hpLine(e, dayLabel) {
-    var main = e.src === "work" ? ((e.head || "") + "（" + e.title + "）") : e.title;
+    var main = e.title;
+    if (e.src === "work") {
+      var mm = e.title.match(/仕事\s*(\d+)件/);
+      main = (e.head || "仕事") + (mm ? "（仕事" + mm[1] + "件）" : "");
+    }
     var extra = "";
     var sc = e.src !== "work" ? shiftCode(e.title) : null;
     if (sc) { extra = " <span class='who' style='background:#4dabf7;color:#0b2a4a;font-weight:bold'>" + (SHIFT_MEAN[sc] || "シフト") + "</span>"; }
