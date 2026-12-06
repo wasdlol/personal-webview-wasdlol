@@ -44,7 +44,16 @@ for e in agenda.get("events", []):
         who = "香奈" if ("香奈" in cal or "kana" in cal.lower()) else cal
     else:
         who = ""
-    gcal_events.append({"d": d, "t": t, "title": title, "who": who, "src": "gcal"})
+    ev = {"d": d, "t": t, "title": title, "who": who, "src": "gcal"}
+    multi = False
+    if e.get("all_day") and e.get("end_exclusive"):
+        try:
+            multi = (datetime.date.fromisoformat(e["end_exclusive"]) - datetime.date.fromisoformat(e["start"])).days > 1
+        except Exception:
+            multi = False
+    if multi or "出張" in title or "ホテル" in title or title.startswith("Stay"):
+        ev["trip"] = True
+    gcal_events.append(ev)
 
 # --- work-copy calendar: per-day summary only ---
 now = datetime.datetime.now(JST)

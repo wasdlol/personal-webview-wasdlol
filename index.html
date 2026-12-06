@@ -374,6 +374,12 @@
     }
     return "";
   }
+  var SHIFT_MEAN = { "A": "早番", "B": "遅番", "Q": "超早番", "Ａ": "早番", "Ｂ": "遅番", "Ｑ": "超早番" };
+  function isTripEv(e) {
+    if (e.trip) { return true; }
+    var t = e.title || "";
+    return t.indexOf("出張") >= 0 || t.indexOf("ホテル") >= 0 || t.indexOf("Stay") === 0;
+  }
   function shiftCode(title) {
     var t = (title || "").replace(/\s/g, "");
     var m = t.match(/^シフト([A-ZＡ-Ｚ])$/) || t.match(/^([A-ZＡ-Ｚ])シフト$/) || t.match(/^([A-ZＡ-Ｚ])$/);
@@ -392,7 +398,10 @@
       } else {
         var sc = shiftCode(e.title);
         if (sc) {
-          labels.push({ t: "シフト" + sc, c: "lab-shift" });
+          var mean = SHIFT_MEAN[sc] || "";
+          labels.push({ t: mean ? sc + " " + mean : "シフト" + sc, c: "lab-shift" });
+        } else if (isTripEv(e)) {
+          labels.push({ t: (e.title.indexOf("出張") >= 0 ? "出張・" : "") + (e.title.length > 6 ? e.title.substring(0, 6) : e.title), c: "lab-trip" });
         } else if (e.who === "香奈") {
           labels.push({ t: e.title.length > 6 ? e.title.substring(0, 6) : e.title, c: "lab-kana" });
         } else {
@@ -456,7 +465,7 @@
       var dt = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
       var when = (e.d === todayKey) ? "今日" : (parseInt(parts[1], 10) + "/" + parseInt(parts[2], 10) + "（" + WD[dt.getDay()] + "）");
       html += "<div class='item" + (e._new ? " new" : "") + "'><span class='ev-date'>" + (e._new ? "🆕 " : "") + esc(when) + (e.t ? " " + esc(e.t) : "") + "</span><br>" +
-        esc(e.title) + (e.src !== "work" && shiftCode(e.title) ? "<span class='who' style='background:#4dabf7;color:#0b2a4a;font-weight:bold'>シフト</span>" : "") + (e.trip ? "<span class='who' style='background:#f59f00;color:#3d2e00;font-weight:bold'>🧳出張</span>" : "") + (e.who ? "<span class='who" + (e.who === "香奈" ? " kana" : "") + "'>" + esc(e.who) + "</span>" : "") +
+        esc(e.title) + (e.src !== "work" && shiftCode(e.title) ? "<span class='who' style='background:#4dabf7;color:#0b2a4a;font-weight:bold'>" + (SHIFT_MEAN[shiftCode(e.title)] || "シフト") + "</span>" : "") + (isTripEv(e) ? "<span class='who' style='background:#f59f00;color:#3d2e00;font-weight:bold'>🧳出張</span>" : "") + (e.who ? "<span class='who" + (e.who === "香奈" ? " kana" : "") + "'>" + esc(e.who) + "</span>" : "") +
         (e.sub ? "<div style='font-size:2.35vh;color:#c6d4f2;margin-top:0.4vh;line-height:1.4'>" + esc(e.sub) + "</div>" : "") + "</div>";
     }
     document.getElementById("upcoming").innerHTML = html;
