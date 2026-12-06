@@ -491,6 +491,7 @@
     list = list.slice(0, 6);
     if (list.length === 0) {
       document.getElementById("upcoming").innerHTML = "<div class='empty'>予定はまだありません</div>";
+      renderHighlights();
       return;
     }
     var html = "";
